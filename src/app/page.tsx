@@ -2,9 +2,15 @@ import React from "react";
 import { DocsHeader } from "@/components/website/docs-header";
 import { HeroSection } from "@/components/website/hero-section";
 import Link from "next/link";
-import { ArrowRight, Sparkles, Layers, LayoutGrid, Navigation, PanelsTopLeft } from "lucide-react";
+import { ArrowRight, Sparkles, Layers, LayoutGrid, Navigation, List, PanelsTopLeft } from "lucide-react";
 
 const components = [
+  {
+    title: "FAQ Accordion",
+    description: "Expandable questions with keyboard-friendly controls.",
+    href: "/docs/faq-accordion",
+    icon: List,
+  },
   {
     title: "Spotlight Card",
     description: "Radial tracking gradient light effect for feature highlights.",

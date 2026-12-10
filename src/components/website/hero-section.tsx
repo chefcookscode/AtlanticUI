@@ -11,22 +11,20 @@ export function HeroSection() {
       <div className="mx-auto max-w-5xl px-6 py-16 text-center">
         <div>
           <h1 className="mx-auto max-w-4xl text-6xl leading-[0.98] font-black tracking-tight text-white sm:text-8xl">
-            React components <span className="text-orange-400">in motion.</span>
+            Interfaces with <span className="block bg-gradient-to-r from-orange-300 via-rose-300 to-violet-300 bg-clip-text font-serif font-normal italic text-transparent">a pulse.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-neutral-300 sm:text-lg">
-            Try animated layouts, galleries, and navigation. Copy the React source and make it yours.
+            Try animated React components, copy their source, and shape them to fit your next project.
           </p>
-          <a
-            href="#components"
-            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-orange-400 px-5 py-3 text-sm font-bold text-neutral-950 transition-colors hover:bg-orange-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-300"
-          >
-            Browse components <ArrowDown aria-hidden="true" className="size-4" />
-          </a>
+          <div className="mt-8 flex items-stretch justify-center gap-2 sm:gap-4">
+            <a href="#components" className="hero-action bg-orange-300 text-neutral-950">
+              Browse library <ArrowDown aria-hidden="true" className="size-4 shrink-0" />
+            </a>
+            <Link href="/docs/spotlight" className="hero-action border border-white/30 bg-neutral-900 text-white">
+              Try Spotlight <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+            </Link>
+          </div>
         </div>
-
-        <Link href="/docs/spotlight" className="mt-5 inline-flex items-center gap-1 text-sm text-neutral-300 underline-offset-4 hover:underline">
-          Explore Spotlight Card <ArrowUpRight aria-hidden="true" className="size-4" />
-        </Link>
       </div>
     </section>
   );

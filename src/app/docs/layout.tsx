@@ -1,6 +1,6 @@
 import React from "react";
 import { DocsHeader } from "@/components/website/docs-header";
-import { DocsSidebar } from "@/components/website/docs-sidebar";
+import { DocsPagination, DocsSidebar } from "@/components/website/docs-sidebar";
 
 export default function DocsLayout({
   children,
@@ -14,6 +14,7 @@ export default function DocsLayout({
         <DocsSidebar />
         <main className="min-w-0 flex-1 p-8 md:p-12 overflow-y-auto max-w-4xl">
           {children}
+          <DocsPagination />
         </main>
       </div>
     </div>

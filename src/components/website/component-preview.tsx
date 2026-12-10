@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { atomDark } from "react-syntax-highlighter/dist/esm/styles/prism";
@@ -12,12 +12,23 @@ interface ComponentPreviewProps {
 
 export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
   const [activeTab, setActiveTab] = useState<"preview" | "code">("preview");
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copying" | "copied" | "failed">("idle");
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(resetTimer.current), []);
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    clearTimeout(resetTimer.current);
+    setCopyState("copying");
+
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopyState("copied");
+      resetTimer.current = setTimeout(() => setCopyState("idle"), 2000);
+    } catch {
+      setActiveTab("code");
+      setCopyState("failed");
+    }
   };
 
   return (
@@ -49,10 +60,12 @@ export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
 
         {/* Copy Button */}
         <button
+          type="button"
           onClick={handleCopy}
+          disabled={copyState === "copying"}
           className="flex items-center space-x-1.5 rounded-md border border-neutral-700 bg-neutral-800 px-2.5 py-1 text-xs font-medium text-neutral-300 hover:bg-neutral-700 hover:text-white transition"
         >
-          {copied ? (
+          {copyState === "copied" ? (
             <>
               <Check className="h-3.5 w-3.5 text-green-400" />
               <span>Copied!</span>
@@ -60,11 +73,16 @@ export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
           ) : (
             <>
               <Copy className="h-3.5 w-3.5" />
-              <span>Copy Code</span>
+              <span>{copyState === "copying" ? "Copying…" : "Copy Code"}</span>
             </>
           )}
         </button>
       </div>
+
+      <p role="status" className={copyState === "failed" ? "px-4 pt-3 text-sm text-neutral-300" : "sr-only"}>
+        {copyState === "failed" && "Clipboard access failed. Select the code below to copy it manually."}
+        {copyState === "copied" && "Code copied to clipboard."}
+      </p>
 
       {/* Tab Body */}
       <div className="p-6">

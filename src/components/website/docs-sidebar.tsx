@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import { useState } from "react";
+import { Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -38,12 +39,52 @@ const docNavigation: DocNavGroup[] = [
 
 export function DocsSidebar() {
   const pathname = usePathname();
+  const [query, setQuery] = useState("");
+  const [navigationOpen, setNavigationOpen] = useState(false);
+  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const results = docNavigation
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((item) => {
+        const searchable = `${group.category} ${item.title} ${item.slug}`.toLowerCase();
+        return terms.every((term) => searchable.includes(term));
+      }),
+    }))
+    .filter((group) => group.items.length > 0);
+  const resultCount = results.reduce((count, group) => count + group.items.length, 0);
 
   return (
-    <aside className="w-64 shrink-0 border-r border-neutral-800 bg-black min-h-[calc(100vh-4rem)] p-6 hidden md:block">
-      <div className="space-y-8">
-        {docNavigation.map((group, idx) => (
-          <div key={idx} className="space-y-3">
+    <aside className="shrink-0 border-b border-neutral-800 bg-black p-4 md:min-h-[calc(100vh-4rem)] md:w-64 md:border-r md:border-b-0 md:p-6">
+      <button
+        type="button"
+        aria-expanded={navigationOpen}
+        aria-controls="docs-navigation"
+        onClick={() => setNavigationOpen(!navigationOpen)}
+        className="w-full rounded-md border border-neutral-800 px-3 py-2 text-left text-sm font-medium text-white hover:bg-neutral-900 focus-visible:outline-2 focus-visible:outline-orange-400 md:hidden"
+      >
+        {navigationOpen ? "Hide documentation menu" : "Browse documentation"}
+      </button>
+      <nav
+        id="docs-navigation"
+        aria-label="Documentation"
+        className={cn("space-y-6 pt-4 md:block md:pt-0", navigationOpen ? "block" : "hidden")}
+      >
+        <label className="relative block">
+          <span className="sr-only">Filter documentation</span>
+          <Search aria-hidden="true" className="pointer-events-none absolute top-3 left-3 size-4 text-neutral-400" />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Filter documentation"
+            className="w-full rounded-md border border-neutral-800 bg-neutral-950 py-2 pr-2 pl-9 text-sm text-white placeholder:text-neutral-400 focus-visible:outline-2 focus-visible:outline-orange-400"
+          />
+        </label>
+        <p role="status" className={resultCount ? "sr-only" : "text-sm text-neutral-400"}>
+          {terms.length > 0 && (resultCount ? `${resultCount} matching pages` : "No matching pages.")}
+        </p>
+        {results.map((group) => (
+          <div key={group.category} className="space-y-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 font-mono">
               {group.category}
             </h4>
@@ -56,6 +97,8 @@ export function DocsSidebar() {
                   <li key={item.slug}>
                     <Link
                       href={href}
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={() => setNavigationOpen(false)}
                       className={cn(
                         "flex items-center justify-between text-sm py-1.5 px-3 rounded-md transition-colors duration-150",
                         isActive
@@ -76,7 +119,7 @@ export function DocsSidebar() {
             </ul>
           </div>
         ))}
-      </div>
+      </nav>
     </aside>
   );
 }

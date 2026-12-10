@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { ArrowLeft, ArrowRight, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -121,5 +121,50 @@ export function DocsSidebar() {
         ))}
       </nav>
     </aside>
+  );
+}
+
+
+const orderedPages = docNavigation.flatMap((group) => group.items);
+
+export function DocsPagination() {
+  const pathname = usePathname();
+  const index = orderedPages.findIndex((item) => pathname === `/docs/${item.slug}`);
+
+  if (index < 0) return null;
+
+  const previous = orderedPages[index - 1];
+  const next = orderedPages[index + 1];
+  const linkClass =
+    "flex min-w-0 items-center gap-3 rounded-xl border border-neutral-800 bg-neutral-950 p-4 text-white transition-colors hover:border-orange-400/50 hover:bg-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400";
+
+  return (
+    <nav
+      aria-label="Previous and next documentation pages"
+      className="mt-12 grid gap-3 border-t border-neutral-800 pt-6 sm:grid-cols-2"
+    >
+      {previous && (
+        <Link href={`/docs/${previous.slug}`} rel="prev" className={linkClass}>
+          <ArrowLeft aria-hidden="true" className="size-4 shrink-0 text-orange-400" />
+          <span>
+            <span className="block text-xs text-neutral-400">Previous</span>
+            <span className="block text-sm font-semibold">{previous.title}</span>
+          </span>
+        </Link>
+      )}
+      {next && (
+        <Link
+          href={`/docs/${next.slug}`}
+          rel="next"
+          className={cn(linkClass, "justify-end text-right sm:col-start-2")}
+        >
+          <span>
+            <span className="block text-xs text-neutral-400">Next</span>
+            <span className="block text-sm font-semibold">{next.title}</span>
+          </span>
+          <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-orange-400" />
+        </Link>
+      )}
+    </nav>
   );
 }

@@ -93,34 +93,47 @@ body {
 /* Surface and ink colors used by the existing Tailwind components. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --background: #faf9f7;
-  --foreground: #211e1b;
-  --color-black: #faf9f7;
-  --color-white: #211e1b;
+  --background: #f9f9f9;
+  --foreground: #1e1e1e;
+  --color-black: #f9f9f9;
+  --color-white: #1e1e1e;
   --color-neutral-950: #fff;
-  --color-neutral-900: #f4f1ed;
-  --color-neutral-800: #dfdad3;
-  --color-neutral-700: #c9c3bb;
-  --color-neutral-600: #777169;
-  --color-neutral-500: #655f58;
-  --color-neutral-400: #56514c;
-  --color-neutral-300: #443f39;
-  --color-neutral-200: #302c28;
-  --color-neutral-100: #211e1b;
-  --color-orange-300: #9a4219;
-  --color-orange-400: #a74412;
+  --color-neutral-900: #f1f1f1;
+  --color-neutral-800: #dbdbdb;
+  --color-neutral-700: #c4c4c4;
+  --color-neutral-600: #727272;
+  --color-neutral-500: #606060;
+  --color-neutral-400: #525252;
+  --color-neutral-300: #404040;
+  --color-neutral-200: #2d2d2d;
+  --color-neutral-100: #1e1e1e;
+  --color-orange-300: #525252;
+  --color-orange-400: #555555;
 }
 [data-theme="light"] .atlantic-aurora {
-  background: radial-gradient(ellipse at center, #fffaf1, #f4eae5 70%, #ede8f2);
+  background: radial-gradient(ellipse at center, #fafafa, #ececec 70%, #eaeaea);
 }
 [data-theme="light"] .atlantic-aurora::before {
-  box-shadow: 0 -2px 5px #d58756, 0 -16px 40px #e3a57f70;
+  box-shadow: 0 -2px 5px #949494, 0 -16px 40px #afafaf70;
 }
 [data-theme="light"] .atlantic-aurora::after {
-  box-shadow: 0 3px 10px #ac90be, 0 18px 50px #bb9aba66;
+  box-shadow: 0 3px 10px #999999, 0 18px 50px #a3a3a366;
 }
 [data-theme="light"] .atlantic-aurora + div h1 span {
-  background-image: linear-gradient(95deg, #973d12, #983553, #624284);
+  background-image: linear-gradient(95deg, #4d4d4d, #4c4c4c, #4e4e4e);
 }
 .theme-dark-icon, [data-theme="light"] .theme-light-icon { display: none; }
 [data-theme="light"] .theme-dark-icon { display: inline; }
+
+/* Apply the trial only while the visitor has selected light mode. */
+:root[data-theme="light"] {
+  filter: grayscale(1);
+}
+:root[data-theme="light"] body,
+:root[data-theme="light"] body * {
+  font-family: var(--font-light-script), "Segoe Print", cursive !important;
+}
+:root[data-theme="light"] :is(code, pre) {
+  font-variant-ligatures: none;
+  tab-size: 4;
+}

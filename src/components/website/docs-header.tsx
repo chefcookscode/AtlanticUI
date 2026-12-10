@@ -4,8 +4,8 @@ import { Waves } from "lucide-react";
 
 export function DocsHeader() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-neutral-800 bg-black/80 backdrop-blur-md">
-      <div className="flex h-16 items-center justify-between px-6 max-w-7xl mx-auto">
+    <header className="pointer-events-none sticky top-0 z-50 h-16 shrink-0 px-3 pt-2">
+      <div className="pointer-events-auto mx-auto flex h-12 max-w-6xl items-center justify-between rounded-full border border-white/15 bg-neutral-950/65 px-5 shadow-lg shadow-black/30 backdrop-blur-xl">
         <div className="flex items-center space-x-3">
           <Link href="/" className="flex items-center space-x-2.5 group">
             {/* Blue Waves Icon */}

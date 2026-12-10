@@ -24,3 +24,30 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.atlantic-aurora {
+  background: radial-gradient(ellipse at center, #25140f 0%, #090909 64%);
+}
+.atlantic-aurora::before, .atlantic-aurora::after {
+  content: "";
+  position: absolute;
+  width: 115%;
+  height: 62%;
+  left: -9%;
+  top: 65%;
+  border-radius: 50%;
+  box-shadow: 0 -2px 4px #ffbe80, 0 -12px 25px #e76c3188, 0 -30px 65px #bb424955;
+  transform: rotate(-12deg);
+}
+.atlantic-aurora::after {
+  top: -60%;
+  transform: rotate(10deg);
+  box-shadow: 0 3px 10px #bea4fbaa, 0 18px 50px #8440bd66;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlantic-aurora::before { animation: atlantic-tide 14s ease-in-out infinite alternate; }
+  .atlantic-aurora::after { animation: atlantic-tide 19s ease-in-out -7s infinite alternate-reverse; }
+}
+@keyframes atlantic-tide {
+  to { transform: translate(3%, 6%) rotate(4deg) scaleX(1.08); }
+}

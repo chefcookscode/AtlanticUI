@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 @theme inline {
@@ -12,12 +13,6 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 body {
   background: var(--background);
@@ -94,3 +89,38 @@ body {
   }
   .hero-action:hover::after { transform: translateX(100%); transition: transform 550ms ease-out; }
 }
+
+/* Surface and ink colors used by the existing Tailwind components. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #faf9f7;
+  --foreground: #211e1b;
+  --color-black: #faf9f7;
+  --color-white: #211e1b;
+  --color-neutral-950: #fff;
+  --color-neutral-900: #f4f1ed;
+  --color-neutral-800: #dfdad3;
+  --color-neutral-700: #c9c3bb;
+  --color-neutral-600: #777169;
+  --color-neutral-500: #655f58;
+  --color-neutral-400: #56514c;
+  --color-neutral-300: #443f39;
+  --color-neutral-200: #302c28;
+  --color-neutral-100: #211e1b;
+  --color-orange-300: #9a4219;
+  --color-orange-400: #a74412;
+}
+[data-theme="light"] .atlantic-aurora {
+  background: radial-gradient(ellipse at center, #fffaf1, #f4eae5 70%, #ede8f2);
+}
+[data-theme="light"] .atlantic-aurora::before {
+  box-shadow: 0 -2px 5px #d58756, 0 -16px 40px #e3a57f70;
+}
+[data-theme="light"] .atlantic-aurora::after {
+  box-shadow: 0 3px 10px #ac90be, 0 18px 50px #bb9aba66;
+}
+[data-theme="light"] .atlantic-aurora + div h1 span {
+  background-image: linear-gradient(95deg, #973d12, #983553, #624284);
+}
+.theme-dark-icon, [data-theme="light"] .theme-light-icon { display: none; }
+[data-theme="light"] .theme-dark-icon { display: inline; }

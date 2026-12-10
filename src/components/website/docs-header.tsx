@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Waves } from "lucide-react";
+import { Moon, Sun, Waves } from "lucide-react";
 
 export function DocsHeader() {
   const [floating, setFloating] = useState(false);
@@ -30,7 +30,24 @@ export function DocsHeader() {
           </span>
         </div>
 
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              const root = document.documentElement;
+              const theme = root.dataset.theme === "light" ? "dark" : "light";
+              root.dataset.theme = theme;
+              try {
+                localStorage.setItem("atlanticui-theme", theme);
+              } catch {
+                // Keep the current page usable when storage is unavailable.
+              }
+            }}
+            className="grid size-9 place-items-center rounded-lg border border-neutral-800 bg-neutral-900 text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-orange-400"
+          >
+            <span className="theme-light-icon"><Sun aria-hidden="true" className="size-4" /><span className="sr-only">Switch to light mode</span></span>
+            <span className="theme-dark-icon"><Moon aria-hidden="true" className="size-4" /><span className="sr-only">Switch to dark mode</span></span>
+          </button>
           <a
             href="https://github.com/chefcookscode/AtlanticUI"
             target="_blank"

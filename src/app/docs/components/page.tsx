@@ -1,3 +1,4 @@
+import { FaqAccordionDemo } from "@/components/demos/faq-accordion-demo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BentoGridDemo } from "@/components/demos/bento-grid-demo";
@@ -21,6 +22,7 @@ const previews = [
       </Spotlight>
     ),
   },
+  { title: "FAQ Accordion", slug: "faq-accordion", demo: <FaqAccordionDemo /> },
   { title: "Bento Grid", slug: "bento-grid", demo: <BentoGridDemo /> },
   { title: "Stacked Card Gallery", slug: "stacked-gallery", demo: <StackedGalleryDemo /> },
   { title: "Expandable Navbar", slug: "expandable-navbar", demo: <ExpandableNavbarDemo /> },

@@ -30,7 +30,7 @@ export default async function DocPage({ params }: DocPageProps) {
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight">Spotlight Card</h1>
           <p className="text-neutral-400 text-sm mt-2">
-            A card component with an interactive radial light gradient that tracks the user's cursor.
+            A card component with an interactive radial light gradient that tracks the user&apos;s cursor.
           </p>
         </div>
         <ComponentPreview code={spotlightCode}>

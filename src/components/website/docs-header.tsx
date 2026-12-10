@@ -1,11 +1,22 @@
-import React from "react";
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Waves } from "lucide-react";
 
 export function DocsHeader() {
+  const [floating, setFloating] = useState(false);
+
+  useEffect(() => {
+    const update = () => setFloating(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
   return (
-    <header className="pointer-events-none sticky top-0 z-50 h-16 shrink-0 px-3 pt-2">
-      <div className="pointer-events-auto mx-auto flex h-12 max-w-6xl items-center justify-between rounded-full border border-white/15 bg-neutral-950/65 px-5 shadow-lg shadow-black/30 backdrop-blur-xl">
+    <header data-floating={floating} className="atlantic-header pointer-events-none sticky top-0 z-50 h-16 shrink-0">
+      <div className="atlantic-header-bar pointer-events-auto mx-auto flex items-center justify-between border border-white/15 bg-neutral-950/75 px-5 backdrop-blur-xl">
         <div className="flex items-center space-x-3">
           <Link href="/" className="flex items-center space-x-2.5 group">
             {/* Blue Waves Icon */}

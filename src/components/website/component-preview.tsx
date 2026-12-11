@@ -105,6 +105,10 @@ export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
             <SyntaxHighlighter
               language="typescript"
               wrapLongLines={wrapLines}
+              codeTagProps={{
+                className: "language-typescript",
+                style: { whiteSpace: wrapLines ? "pre-wrap" : "pre" },
+              }}
               style={atomDark}
               customStyle={{
                 margin: 0,

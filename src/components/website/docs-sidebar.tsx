@@ -30,6 +30,7 @@ const docNavigation: DocNavGroup[] = [
     items: [
       { title: "All components", slug: "components" },
       { title: "Spotlight Card", slug: "spotlight" },
+      { title: "FAQ Accordion", slug: "faq-accordion", isNew: true },
       { title: "Bento Grid", slug: "bento-grid" },
       { title: "Stacked Card Gallery", slug: "stacked-gallery" },
       { title: "Expandable Navbar", slug: "expandable-navbar", isNew: true },

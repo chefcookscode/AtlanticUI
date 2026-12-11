@@ -12,6 +12,7 @@ interface ComponentPreviewProps {
 
 export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
   const [activeTab, setActiveTab] = useState<"preview" | "code">("preview");
+  const [wrapLines, setWrapLines] = useState(false);
   const [copyState, setCopyState] = useState<"idle" | "copying" | "copied" | "failed">("idle");
   const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -34,7 +35,7 @@ export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
   return (
     <div className="my-8 rounded-xl border border-neutral-800 bg-neutral-950 overflow-hidden">
       {/* Tab Controls Bar */}
-      <div className="flex items-center justify-between border-b border-neutral-800 bg-neutral-900/50 px-4 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800 bg-neutral-900/50 px-4 py-2">
         <div className="flex space-x-2">
           <button
             onClick={() => setActiveTab("preview")}
@@ -91,11 +92,32 @@ export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
             {children}
           </div>
         ) : (
-          <div className="max-h-[450px] overflow-y-auto rounded-lg text-sm">
+          <div className="space-y-2 text-sm">
+            <button
+              type="button"
+              aria-pressed={wrapLines}
+              onClick={() => setWrapLines((wrapped) => !wrapped)}
+              className="rounded-md border border-neutral-700 px-3 py-1.5 text-xs text-neutral-300 hover:bg-neutral-900 aria-pressed:bg-neutral-800 aria-pressed:text-white focus-visible:outline-2 focus-visible:outline-orange-400"
+            >
+              Wrap lines
+              <span aria-hidden="true">{wrapLines ? " · On" : " · Off"}</span>
+            </button>
             <SyntaxHighlighter
               language="typescript"
+              wrapLongLines={wrapLines}
+              codeTagProps={{
+                className: "language-typescript",
+                style: { whiteSpace: wrapLines ? "pre-wrap" : "pre" },
+              }}
               style={atomDark}
-              customStyle={{ margin: 0, padding: "1rem", background: "#0a0a0a" }}
+              customStyle={{
+                margin: 0,
+                padding: "1rem",
+                maxHeight: "450px",
+                borderRadius: "0.5rem",
+                background: "#0a0a0a",
+                overflowWrap: wrapLines ? "anywhere" : "normal",
+              }}
             >
               {code}
             </SyntaxHighlighter>

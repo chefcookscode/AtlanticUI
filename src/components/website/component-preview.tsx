@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Check, Copy, Download } from "lucide-react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { atomDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 
@@ -11,6 +12,8 @@ interface ComponentPreviewProps {
 }
 
 export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
+  const pathname = usePathname();
+  const filename = `${pathname.split("/").filter(Boolean).pop() || "component"}.tsx`;
   const [activeTab, setActiveTab] = useState<"preview" | "code">("preview");
   const [wrapLines, setWrapLines] = useState(false);
   const [copyState, setCopyState] = useState<"idle" | "copying" | "copied" | "failed">("idle");
@@ -93,15 +96,25 @@ export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
           </div>
         ) : (
           <div className="space-y-2 text-sm">
-            <button
-              type="button"
-              aria-pressed={wrapLines}
-              onClick={() => setWrapLines((wrapped) => !wrapped)}
-              className="rounded-md border border-neutral-700 px-3 py-1.5 text-xs text-neutral-300 hover:bg-neutral-900 aria-pressed:bg-neutral-800 aria-pressed:text-white focus-visible:outline-2 focus-visible:outline-orange-400"
-            >
-              Wrap lines
-              <span aria-hidden="true">{wrapLines ? " · On" : " · Off"}</span>
-            </button>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                aria-pressed={wrapLines}
+                onClick={() => setWrapLines((wrapped) => !wrapped)}
+                className="rounded-md border border-neutral-700 px-3 py-1.5 text-xs text-neutral-300 hover:bg-neutral-900 aria-pressed:bg-neutral-800 aria-pressed:text-white focus-visible:outline-2 focus-visible:outline-orange-400"
+              >
+                Wrap lines
+                <span aria-hidden="true">{wrapLines ? " · On" : " · Off"}</span>
+              </button>
+              <a
+                href={`data:text/plain;charset=utf-8,${encodeURIComponent(code)}`}
+                download={filename}
+                className="inline-flex items-center gap-2 rounded-md border border-neutral-700 px-3 py-1.5 text-xs font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white focus-visible:outline-2 focus-visible:outline-orange-400"
+              >
+                <Download aria-hidden="true" className="size-4" />
+                Download .tsx
+              </a>
+            </div>
             <SyntaxHighlighter
               language="typescript"
               wrapLongLines={wrapLines}

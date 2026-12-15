@@ -39,16 +39,22 @@ const docNavigation: DocNavGroup[] = [
   },
 ];
 
+function searchWords(value: string) {
+  return value.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+}
+
 export function DocsSidebar() {
   const pathname = usePathname();
   const [query, setQuery] = useState("");
   const [navigationOpen, setNavigationOpen] = useState(false);
-  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const terms = searchWords(query);
   const results = docNavigation
     .map((group) => ({
       ...group,
       items: group.items.filter((item) => {
-        const searchable = `${group.category} ${item.title} ${item.slug}`.toLowerCase();
+        const searchable = [group.category, item.title, item.slug]
+          .map((value) => searchWords(value).join(""))
+          .join(" ");
         return terms.every((term) => searchable.includes(term));
       }),
     }))
@@ -83,7 +89,7 @@ export function DocsSidebar() {
           />
         </label>
         <p role="status" className={resultCount ? "sr-only" : "text-sm text-neutral-400"}>
-          {terms.length > 0 && (resultCount ? `${resultCount} matching pages` : "No matching pages.")}
+          {terms.length > 0 && (resultCount ? `${resultCount} matching ${resultCount === 1 ? "page" : "pages"}` : "No matching pages.")}
         </p>
         {results.map((group) => (
           <div key={group.category} className="space-y-3">

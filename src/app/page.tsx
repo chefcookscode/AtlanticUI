@@ -2,9 +2,15 @@ import React from "react";
 import { DocsHeader } from "@/components/website/docs-header";
 import { HeroSection } from "@/components/website/hero-section";
 import Link from "next/link";
-import { ArrowRight, Sparkles, Layers, LayoutGrid, Navigation, List, PanelsTopLeft } from "lucide-react";
+import { ArrowRight, Columns2, Sparkles, Layers, LayoutGrid, Navigation, List, PanelsTopLeft } from "lucide-react";
 
 const components = [
+  {
+    title: "Comparison Slider",
+    description: "Drag a divider to compare two images or designs side by side.",
+    href: "/docs/comparison-slider",
+    icon: Columns2,
+  },
   {
     title: "FAQ Accordion",
     description: "Expandable questions with keyboard-friendly controls.",

@@ -2,6 +2,7 @@ import { FaqAccordionDemo } from "@/components/demos/faq-accordion-demo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BentoGridDemo } from "@/components/demos/bento-grid-demo";
+import { ComparisonSliderDemo } from "@/components/demos/comparison-slider-demo";
 import { ExpandableNavbarDemo } from "@/components/demos/expandable-navbar-demo";
 import { MorphingDropdownDemo } from "@/components/demos/morphing-dropdown-demo";
 import { StackedGalleryDemo } from "@/components/demos/stacked-gallery-demo";
@@ -10,6 +11,7 @@ import { Spotlight } from "@/components/ui/spotlight";
 export const metadata = { title: "Components | AtlanticUI" };
 
 const previews = [
+  { title: "Comparison Slider", slug: "comparison-slider", demo: <ComparisonSliderDemo /> },
   {
     title: "Spotlight Card",
     slug: "spotlight",

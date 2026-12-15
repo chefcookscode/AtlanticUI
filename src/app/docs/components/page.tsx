@@ -42,11 +42,24 @@ export default function ComponentsPage() {
         <p className="max-w-xl text-neutral-400">
           Try the live demos, then open the docs for usage and copyable source.
         </p>
+        <nav aria-label="Jump to a live preview" className="flex flex-wrap gap-2 pt-2">
+          {previews.map(({ slug, title }) => (
+            <a
+              key={slug}
+              href={`#preview-${slug}`}
+              className="rounded-lg border border-neutral-800 px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-900 hover:text-white focus-visible:outline-2 focus-visible:outline-orange-400"
+            >
+              {title}
+            </a>
+          ))}
+        </nav>
       </header>
       {previews.map(({ title, slug, demo, scrollable }) => (
         <section key={slug} aria-labelledby={`preview-${slug}`} className="space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-            <h2 id={`preview-${slug}`} className="text-xl font-semibold">{title}</h2>
+            <h2 id={`preview-${slug}`} tabIndex={-1} className="scroll-mt-24 rounded text-xl font-semibold focus-visible:outline-2 focus-visible:outline-orange-400">
+              {title}
+            </h2>
             <Link
               href={`/docs/${slug}`}
               aria-label={`View docs and source for ${title}`}

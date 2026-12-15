@@ -1,4 +1,5 @@
 import React from "react";
+import { LuColumns3 } from "react-icons/lu";
 import { DocsHeader } from "@/components/website/docs-header";
 import { HeroSection } from "@/components/website/hero-section";
 import Link from "next/link";
@@ -22,6 +23,12 @@ const components = [
     description: "Interactive multi-column card layouts with hover interactions.",
     href: "/docs/bento-grid",
     icon: LayoutGrid,
+  },
+  {
+    title: "Segmented Control",
+    description: "Switch between views with a sliding selection and native radio controls.",
+    href: "/docs/segmented-control",
+    icon: LuColumns3,
   },
   {
     title: "Stacked Card Gallery",

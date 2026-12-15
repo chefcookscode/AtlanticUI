@@ -6,6 +6,7 @@ import { ExpandableNavbarDemo } from "@/components/demos/expandable-navbar-demo"
 import { MorphingDropdownDemo } from "@/components/demos/morphing-dropdown-demo";
 import { StackedGalleryDemo } from "@/components/demos/stacked-gallery-demo";
 import { Spotlight } from "@/components/ui/spotlight";
+import { SegmentedControlDemo } from "@/components/demos/segmented-control-demo";
 
 export const metadata = { title: "Components | AtlanticUI" };
 
@@ -24,6 +25,7 @@ const previews = [
   },
   { title: "FAQ Accordion", slug: "faq-accordion", demo: <FaqAccordionDemo /> },
   { title: "Bento Grid", slug: "bento-grid", demo: <BentoGridDemo /> },
+  { title: "Segmented Control", slug: "segmented-control", demo: <SegmentedControlDemo /> },
   { title: "Stacked Card Gallery", slug: "stacked-gallery", demo: <StackedGalleryDemo /> },
   { title: "Expandable Navbar", slug: "expandable-navbar", demo: <ExpandableNavbarDemo /> },
   {

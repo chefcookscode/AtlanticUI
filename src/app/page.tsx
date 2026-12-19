@@ -1,6 +1,7 @@
 import React from "react";
 import { LuColumns3 } from "react-icons/lu";
 import { DocsHeader } from "@/components/website/docs-header";
+import { PiStar } from "react-icons/pi";
 import { HeroSection } from "@/components/website/hero-section";
 import Link from "next/link";
 import { ArrowRight, Columns2, Sparkles, Layers, LayoutGrid, Navigation, List, PanelsTopLeft } from "lucide-react";
@@ -29,6 +30,12 @@ const components = [
     description: "Interactive multi-column card layouts with hover interactions.",
     href: "/docs/bento-grid",
     icon: LayoutGrid,
+  },
+  {
+    title: "Star Rating",
+    description: "Collect one to five stars with a hover preview and native radio controls.",
+    href: "/docs/star-rating",
+    icon: PiStar,
   },
   {
     title: "Segmented Control",

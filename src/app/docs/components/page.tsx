@@ -1,6 +1,7 @@
 import { FaqAccordionDemo } from "@/components/demos/faq-accordion-demo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { TagInputDemo } from "@/components/demos/tag-input-demo";
 import { BentoGridDemo } from "@/components/demos/bento-grid-demo";
 import { ComparisonSliderDemo } from "@/components/demos/comparison-slider-demo";
 import { ExpandableNavbarDemo } from "@/components/demos/expandable-navbar-demo";
@@ -26,6 +27,7 @@ const previews = [
     ),
   },
   { title: "FAQ Accordion", slug: "faq-accordion", demo: <FaqAccordionDemo /> },
+  { title: "Tag Input", slug: "tag-input", demo: <TagInputDemo /> },
   { title: "Bento Grid", slug: "bento-grid", demo: <BentoGridDemo /> },
   { title: "Segmented Control", slug: "segmented-control", demo: <SegmentedControlDemo /> },
   { title: "Stacked Card Gallery", slug: "stacked-gallery", demo: <StackedGalleryDemo /> },

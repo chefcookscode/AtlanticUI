@@ -2,6 +2,7 @@ import React from "react";
 import { LuColumns3 } from "react-icons/lu";
 import { DocsHeader } from "@/components/website/docs-header";
 import { HeroSection } from "@/components/website/hero-section";
+import { BiListCheck } from "react-icons/bi";
 import Link from "next/link";
 import { ArrowRight, Columns2, Sparkles, Layers, LayoutGrid, Navigation, List, PanelsTopLeft } from "lucide-react";
 
@@ -35,6 +36,12 @@ const components = [
     description: "Switch between views with a sliding selection and native radio controls.",
     href: "/docs/segmented-control",
     icon: LuColumns3,
+  },
+  {
+    title: "Progress Stepper",
+    description: "Guide users through a sequence and let them revisit completed steps.",
+    href: "/docs/progress-stepper",
+    icon: BiListCheck,
   },
   {
     title: "Stacked Card Gallery",

@@ -3,9 +3,15 @@ import { LuColumns3 } from "react-icons/lu";
 import { DocsHeader } from "@/components/website/docs-header";
 import { HeroSection } from "@/components/website/hero-section";
 import Link from "next/link";
-import { ArrowRight, Columns2, Sparkles, Layers, LayoutGrid, Navigation, List, PanelsTopLeft } from "lucide-react";
+import { ArrowRight, CodeXml, Columns2, Sparkles, Layers, LayoutGrid, Navigation, List, PanelsTopLeft } from "lucide-react";
 
 const components = [
+  {
+    title: "Code Tabs",
+    description: "Switch between languages or install commands and copy the active snippet.",
+    href: "/docs/code-tabs",
+    icon: CodeXml,
+  },
   {
     title: "Comparison Slider",
     description: "Drag a divider to compare two images or designs side by side.",

@@ -31,6 +31,7 @@ const docNavigation: DocNavGroup[] = [
       { title: "All components", slug: "components" },
       { title: "Comparison Slider", slug: "comparison-slider", isNew: true },
       { title: "Spotlight Card", slug: "spotlight" },
+      { title: "File Tree", slug: "file-tree", isNew: true },
       { title: "FAQ Accordion", slug: "faq-accordion", isNew: true },
       { title: "Bento Grid", slug: "bento-grid" },
       { title: "Segmented Control", slug: "segmented-control", isNew: true },

@@ -1,4 +1,5 @@
 import React from "react";
+import { TbFolders } from "react-icons/tb";
 import { LuColumns3 } from "react-icons/lu";
 import { DocsHeader } from "@/components/website/docs-header";
 import { HeroSection } from "@/components/website/hero-section";
@@ -11,6 +12,12 @@ const components = [
     description: "Drag a divider to compare two images or designs side by side.",
     href: "/docs/comparison-slider",
     icon: Columns2,
+  },
+  {
+    title: "File Tree",
+    description: "Browse nested folders and preview the selected file in a project explorer.",
+    href: "/docs/file-tree",
+    icon: TbFolders,
   },
   {
     title: "FAQ Accordion",

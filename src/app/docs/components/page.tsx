@@ -6,6 +6,7 @@ import { ComparisonSliderDemo } from "@/components/demos/comparison-slider-demo"
 import { ExpandableNavbarDemo } from "@/components/demos/expandable-navbar-demo";
 import { MorphingDropdownDemo } from "@/components/demos/morphing-dropdown-demo";
 import { StackedGalleryDemo } from "@/components/demos/stacked-gallery-demo";
+import { CommandPaletteDemo } from "@/components/demos/command-palette-demo";
 import { Spotlight } from "@/components/ui/spotlight";
 import { SegmentedControlDemo } from "@/components/demos/segmented-control-demo";
 
@@ -13,6 +14,7 @@ export const metadata = { title: "Components | AtlanticUI" };
 
 const previews = [
   { title: "Comparison Slider", slug: "comparison-slider", demo: <ComparisonSliderDemo /> },
+  { title: "Command Palette", slug: "command-palette", demo: <CommandPaletteDemo /> },
   {
     title: "Spotlight Card",
     slug: "spotlight",

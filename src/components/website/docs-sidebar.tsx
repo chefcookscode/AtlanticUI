@@ -30,6 +30,7 @@ const docNavigation: DocNavGroup[] = [
     items: [
       { title: "All components", slug: "components" },
       { title: "Comparison Slider", slug: "comparison-slider", isNew: true },
+      { title: "Command Palette", slug: "command-palette", isNew: true },
       { title: "Spotlight Card", slug: "spotlight" },
       { title: "FAQ Accordion", slug: "faq-accordion", isNew: true },
       { title: "Bento Grid", slug: "bento-grid" },

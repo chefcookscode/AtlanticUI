@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Check, Copy, Download } from "lucide-react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { atomDark } from "react-syntax-highlighter/dist/esm/styles/prism";
+import { PreviewFrame } from "./preview-frame";
 
 interface ComponentPreviewProps {
   children: React.ReactNode;
@@ -41,6 +42,8 @@ export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800 bg-neutral-900/50 px-4 py-2">
         <div className="flex space-x-2">
           <button
+            type="button"
+            aria-pressed={activeTab === "preview"}
             onClick={() => setActiveTab("preview")}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition ${
               activeTab === "preview"
@@ -51,6 +54,8 @@ export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
             Preview
           </button>
           <button
+            type="button"
+            aria-pressed={activeTab === "code"}
             onClick={() => setActiveTab("code")}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition ${
               activeTab === "code"
@@ -90,11 +95,10 @@ export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
 
       {/* Tab Body */}
       <div className="p-6">
-        {activeTab === "preview" ? (
-          <div className="flex min-h-[300px] items-center justify-center rounded-lg border border-neutral-800/60 bg-black/40 p-4">
-            {children}
-          </div>
-        ) : (
+        <div hidden={activeTab !== "preview"}>
+          <PreviewFrame>{children}</PreviewFrame>
+        </div>
+        {activeTab === "code" && (
           <div className="space-y-2 text-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <button

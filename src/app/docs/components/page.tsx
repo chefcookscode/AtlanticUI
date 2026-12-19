@@ -1,3 +1,4 @@
+import { FileTreeDemo } from "@/components/demos/file-tree-demo";
 import { FaqAccordionDemo } from "@/components/demos/faq-accordion-demo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -25,6 +26,7 @@ const previews = [
       </Spotlight>
     ),
   },
+  { title: "File Tree", slug: "file-tree", demo: <FileTreeDemo /> },
   { title: "FAQ Accordion", slug: "faq-accordion", demo: <FaqAccordionDemo /> },
   { title: "Bento Grid", slug: "bento-grid", demo: <BentoGridDemo /> },
   { title: "Segmented Control", slug: "segmented-control", demo: <SegmentedControlDemo /> },

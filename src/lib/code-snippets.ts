@@ -628,37 +628,46 @@ export interface GalleryItem {
   image: string;
 }
 
-export const StackedCardGallery = ({
-  items,
-  title = "In the Spotlight",
-  subtitle = "MEDIA",
-  description = "Glimpses from our events, workshops, mentorship sessions, and startup milestones.",
-  buttonText = "GET IN TOUCH",
-}: {
+interface StackedCardGalleryProps {
   items: GalleryItem[];
   title?: string;
   subtitle?: string;
   description?: string;
   buttonText?: string;
-}) => {
+  onButtonClick?: () => void;
+  className?: string;
+}
+
+export const StackedCardGallery = ({
+  items,
+  title = "In the Spotlight",
+  subtitle = "MEDIA",
+  description = "Glimpses from our events, workshops, mentorship sessions, and startup milestones. Hover or click to explore.",
+  buttonText = "GET IN TOUCH",
+  onButtonClick,
+  className,
+}: StackedCardGalleryProps) => {
   const [cards, setCards] = useState(items);
   const [activeId, setActiveId] = useState<number | string>(items[0]?.id);
 
+  // Rotate the stack when clicking top card or thumbnails
   const handleCardClick = (id: number | string) => {
     setActiveId(id);
-    setCards((prev) => {
-      const index = prev.findIndex((c) => c.id === id);
-      if (index === -1) return prev;
-      const copy = [...prev];
-      const [selected] = copy.splice(index, 1);
-      copy.push(selected);
-      return copy;
+    setCards((prevCards) => {
+      const index = prevCards.findIndex((c) => c.id === id);
+      if (index === -1) return prevCards;
+      const newArray = [...prevCards];
+      const [selected] = newArray.splice(index, 1);
+      newArray.push(selected); // moves selected card to front top
+      return newArray;
     });
   };
 
   return (
-    <div className="w-full bg-black text-white p-8 md:p-12 rounded-2xl">
+    <div className={cn("w-full bg-black text-white p-8 md:p-12 rounded-2xl", className)}>
+      {/* Top Hero Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+        {/* Left Column: Text Content */}
         <div className="space-y-6">
           {subtitle && (
             <div className="flex items-center space-x-2 text-xs tracking-widest text-orange-500 uppercase font-mono">
@@ -666,34 +675,101 @@ export const StackedCardGallery = ({
               <span>{subtitle}</span>
             </div>
           )}
-          <h2 className="text-4xl md:text-5xl font-serif font-bold">
-            {title.split(" ")[0]} <span className="italic font-normal text-orange-500">{title.split(" ").slice(1).join(" ")}</span>
+\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
+          <h2 className="text-4xl md:text-5xl font-serif tracking-tight font-bold">
+            {title.split(" ")[0]}{" "}
+            <span className="italic font-normal text-orange-500">
+              {title.split(" ").slice(1).join(" ")}
+            </span>
           </h2>
-          <p className="text-neutral-400 text-sm leading-relaxed max-w-lg">{description}</p>
+
+          <p className="text-neutral-400 text-sm md:text-base leading-relaxed max-w-lg">
+            {description}
+          </p>
+
           {buttonText && (
-            <button className="bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs px-6 py-3 rounded-md uppercase">
-              {buttonText}
+            <button
+              onClick={onButtonClick}
+              className="inline-flex items-center justify-center space-x-2 bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs tracking-wider uppercase px-6 py-3 rounded-md transition duration-200 shadow-lg shadow-orange-950/40"
+            >
+              <span>✉</span>
+              <span>{buttonText}</span>
             </button>
           )}
         </div>
-        <div className="relative h-80 w-full flex items-center justify-center">
-          <div className="relative w-64 h-80">
-            {cards.map((card, index) => (
-              <motion.div
-                key={card.id}
-                onClick={() => handleCardClick(card.id)}
-                animate={{
-                  rotate: (index - (cards.length - 1)) * -6,
-                  x: (index - (cards.length - 1)) * -12,
-                  zIndex: index,
-                }}
-                className="absolute inset-0 cursor-pointer rounded-2xl overflow-hidden border-2 border-white/10"
-              >
-                <img src={card.image} alt={card.title} className="w-full h-full object-cover" />
-              </motion.div>
-            ))}
+
+        {/* Right Column: Stacked Cards Animation */}
+        <div className="relative h-80 md:h-96 w-full flex items-center justify-center">
+          <div className="relative w-64 h-80 md:w-72 md:h-96">
+            <AnimatePresence>
+              {cards.map((card, index) => {
+                const isTop = index === cards.length - 1;
+                // Calculate rotational tilt and offset for stacked card effect
+                const rotation = (index - (cards.length - 1)) * -6;
+                const translateX = (index - (cards.length - 1)) * -12;
+
+                return (
+                  <motion.div
+                    key={card.id}
+                    onClick={() => handleCardClick(card.id)}
+                    initial={{ scale: 0.9, opacity: 0 }}
+                    animate={{
+                      scale: 1,
+                      opacity: 1,
+                      rotate: rotation,
+                      x: translateX,
+                      zIndex: index,
+                    }}
+                    whileHover={{
+                      scale: 1.05,
+                      rotate: rotation + 3,
+                      transition: { duration: 0.2 },
+                    }}
+                    transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                    className="absolute inset-0 cursor-pointer rounded-2xl overflow-hidden border-2 border-white/10 shadow-2xl bg-neutral-900"
+                  >
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
           </div>
         </div>
+      </div>
+
+      {/* Bottom Grid Gallery */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t border-neutral-900">
+        {items.map((item) => {
+          const isActive = activeId === item.id;
+          return (
+            <motion.div
+              key={item.id}
+              onClick={() => handleCardClick(item.id)}
+              whileHover={{ scale: 1.02 }}
+              className={cn(
+                "relative h-36 md:h-44 rounded-xl overflow-hidden cursor-pointer border transition-all duration-300 bg-neutral-900",
+                isActive
+                  ? "border-orange-500 ring-2 ring-orange-500/30"
+                  : "border-white/10 opacity-70 hover:opacity-100"
+              )}
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent p-3 flex items-end">
+                <span className="text-xs font-medium text-neutral-200 line-clamp-1">
+                  {item.title}
+                </span>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </div>
   );
@@ -718,17 +794,19 @@ export interface NavSocialLink {
   href: string;
 }
 
-export const ExpandableNavbar = ({
-  brandLogo = <span className="text-xl font-bold italic">AtlanticUI</span>,
-  menuItems,
-  socialLinks = [],
-  className,
-}: {
+interface ExpandableNavbarProps {
   brandLogo?: React.ReactNode;
   menuItems: NavMenuItem[];
   socialLinks?: NavSocialLink[];
   className?: string;
-}) => {
+}
+
+export const ExpandableNavbar = ({
+  brandLogo = <span className="text-xl font-bold italic tracking-tighter">AtlanticUI</span>,
+  menuItems,
+  socialLinks = [],
+  className,
+}: ExpandableNavbarProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -747,20 +825,36 @@ export const ExpandableNavbar = ({
       layout
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
       className={cn(
-        "relative overflow-hidden rounded-2xl bg-neutral-200/90 dark:bg-neutral-900/90 p-3 backdrop-blur-md border border-black/5 dark:border-white/10 text-neutral-900 dark:text-neutral-100 shadow-xl",
-        isOpen ? "w-full max-w-md" : "w-auto max-w-fit",
+        "relative mx-auto w-full max-w-sm md:max-w-md overflow-hidden rounded-2xl bg-neutral-200/90 dark:bg-neutral-900/90 p-3 backdrop-blur-md border border-black/5 dark:border-white/10 text-neutral-900 dark:text-neutral-100 shadow-xl",
+        isOpen ? "max-w-md" : "max-w-fit",
         className
       )}
     >
+      {/* Top Bar Header */}
       <motion.div layout="position" className="flex items-center justify-between gap-6 px-2">
-        <div>{brandLogo}</div>
+        <div className="flex items-center space-x-3">{brandLogo}</div>
+
+        {/* Collapsed Inline Links */}
         {!isOpen && (
-          <div className="hidden sm:flex items-center space-x-4 text-xs font-medium">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="hidden sm:flex items-center space-x-4 text-xs font-medium text-neutral-700 dark:text-neutral-300"
+          >
             {menuItems.map((item, idx) => (
-              <a key={idx} href={item.href}>{item.title}</a>
+              <a
+                key={idx}
+                href={item.href}
+                className="hover:text-black dark:hover:text-white transition-colors"
+              >
+                {item.title}
+              </a>
             ))}
-          </div>
+          </motion.div>
         )}
+
+        {/* Morphing Toggle Button */}
         <button
           ref={toggleRef}
           type="button"
@@ -768,13 +862,14 @@ export const ExpandableNavbar = ({
           aria-expanded={isOpen}
           aria-controls={isOpen ? panelId : undefined}
           onClick={() => setIsOpen((open) => !open)}
-          className="flex items-center space-x-1 rounded-lg bg-neutral-300 dark:bg-neutral-800 px-3 py-1.5 text-xs font-semibold"
+          className="flex items-center space-x-1.5 rounded-lg bg-neutral-300/60 dark:bg-neutral-800 px-3 py-1.5 text-xs font-semibold text-neutral-800 dark:text-neutral-200 hover:bg-neutral-300 dark:hover:bg-neutral-700 transition"
         >
           <span>{isOpen ? "Close" : ""}</span>
-          <span aria-hidden="true">:</span>
+          <span aria-hidden="true" className="font-bold">:</span>
         </button>
       </motion.div>
 
+      {/* Expanded Menu Panel */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -782,29 +877,62 @@ export const ExpandableNavbar = ({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
             className="mt-4 space-y-2 pt-2 border-t border-black/5 dark:border-white/10"
           >
-            {menuItems.map((item, index) => (
-              <a
-                key={index}
-                href={item.href}
-                onMouseEnter={() => setHoveredIndex(index)}
-                onMouseLeave={() => setHoveredIndex(null)}
-                className="flex items-center justify-between rounded-xl p-2.5 hover:bg-black/5 dark:hover:bg-white/5"
-              >
-                <div className="flex items-center space-x-3">
-                  {item.icon && <img src={item.icon} alt={item.title} className="h-10 w-10 rounded-xl object-cover" />}
-                  <span className="font-medium text-sm">{item.title}</span>
-                </div>
-                {hoveredIndex === index && (
-                  <span className="text-xs text-neutral-500 font-mono">{item.subtitle || "Explore"}</span>
-                )}
-              </a>
-            ))}
+            {/* Feature Cards List */}
+            <div className="space-y-1">
+              {menuItems.map((item, index) => (
+                <a
+                  key={index}
+                  href={item.href}
+                  onMouseEnter={() => setHoveredIndex(index)}
+                  onMouseLeave={() => setHoveredIndex(null)}
+                  className="group relative flex items-center justify-between rounded-xl p-2.5 transition duration-150 hover:bg-black/5 dark:hover:bg-white/5"
+                >
+                  <div className="flex items-center space-x-3">
+                    {item.icon ? (
+                      <img
+                        src={item.icon}
+                        alt={item.title}
+                        className="h-10 w-10 rounded-xl object-cover shadow-sm"
+                      />
+                    ) : (
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-neutral-300 dark:bg-neutral-800 font-bold text-sm">
+                        {item.title[0]}
+                      </div>
+                    )}
+                    <span className="font-medium text-sm text-neutral-800 dark:text-neutral-200">
+                      {item.title}
+                    </span>
+                  </div>
+
+                  {/* Contextual Subtitle on Hover */}
+                  <motion.span
+                    initial={{ opacity: 0, x: -5 }}
+                    animate={{
+                      opacity: hoveredIndex === index ? 1 : 0,
+                      x: hoveredIndex === index ? 0 : -5,
+                    }}
+                    className="text-xs text-neutral-500 dark:text-neutral-400 font-mono"
+                  >
+                    {item.subtitle || "Explore"}
+                  </motion.span>
+                </a>
+              ))}
+            </div>
+
+            {/* Footer Social / Extra Links */}
             {socialLinks.length > 0 && (
               <div className="pt-3 px-2 flex flex-col space-y-1 border-t border-black/5 dark:border-white/10">
-                {socialLinks.map((s, idx) => (
-                  <a key={idx} href={s.href} className="text-xs font-mono text-neutral-500">{s.label}</a>
+                {socialLinks.map((social, idx) => (
+                  <a
+                    key={idx}
+                    href={social.href}
+                    className="text-xs font-mono text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors"
+                  >
+                    {social.label}
+                  </a>
                 ))}
               </div>
             )}
@@ -818,7 +946,7 @@ export const ExpandableNavbar = ({
 
 export const morphingDropdownCode = `"use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -828,21 +956,24 @@ export interface DropdownSection {
   content: React.ReactNode;
 }
 
-export function MorphingDropdownNav({
-  brandLogo = <span className="text-lg font-bold text-white">Atlantic</span>,
-  sections,
-  actions,
-  className,
-}: {
+interface MorphingDropdownNavProps {
   brandLogo?: React.ReactNode;
   sections: DropdownSection[];
   actions?: React.ReactNode;
   className?: string;
-}) {
+}
+
+export function MorphingDropdownNav({
+  brandLogo = <span className="text-lg font-bold tracking-tight text-white">Atlantic</span>,
+  sections,
+  actions,
+  className,
+}: MorphingDropdownNavProps) {
   const [activeTab, setActiveTab] = useState<string | null>(null);
   const [direction, setDirection] = useState<"left" | "right">("right");
   const [prevIndex, setPrevIndex] = useState<number | null>(null);
 
+  const navRef = useRef<HTMLDivElement>(null);
   const activeSection = sections.find((s) => s.id === activeTab);
 
   const handleTabHover = (id: string) => {
@@ -856,24 +987,27 @@ export function MorphingDropdownNav({
 
   return (
     <nav
+      ref={navRef}
       onMouseLeave={() => {
         setActiveTab(null);
         setPrevIndex(null);
       }}
       className={cn(
-        "relative z-50 flex items-center justify-between rounded-2xl border border-neutral-800 bg-neutral-950/80 px-6 py-3 text-white backdrop-blur-md shadow-xl",
+        "relative z-50 flex items-center justify-between rounded-2xl border border-neutral-800 bg-neutral-950/80 px-6 py-3 backdrop-blur-md text-white shadow-xl max-w-4xl mx-auto",
         className
       )}
     >
+      {/* Brand Logo */}
       <div className="flex items-center space-x-2">{brandLogo}</div>
 
+      {/* Navigation Items */}
       <div className="flex items-center space-x-1">
         {sections.map((section) => (
           <button
             key={section.id}
             onMouseEnter={() => handleTabHover(section.id)}
             className={cn(
-              "px-4 py-2 text-sm font-medium rounded-lg transition-colors",
+              "px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-150",
               activeTab === section.id
                 ? "text-white bg-neutral-900"
                 : "text-neutral-400 hover:text-neutral-200"
@@ -884,8 +1018,10 @@ export function MorphingDropdownNav({
         ))}
       </div>
 
+      {/* Right CTA Actions */}
       <div className="flex items-center space-x-3">{actions}</div>
 
+      {/* Dynamic Morphing Popover */}
       <AnimatePresence>
         {activeSection && (
           <motion.div
@@ -902,9 +1038,15 @@ export function MorphingDropdownNav({
             >
               <motion.div
                 key={activeTab}
-                initial={{ opacity: 0, x: direction === "right" ? 15 : -15 }}
+                initial={{
+                  opacity: 0,
+                  x: direction === "right" ? 15 : -15,
+                }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: direction === "right" ? -15 : 15 }}
+                exit={{
+                  opacity: 0,
+                  x: direction === "right" ? -15 : 15,
+                }}
                 transition={{ duration: 0.18 }}
               >
                 {activeSection.content}

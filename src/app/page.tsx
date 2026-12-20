@@ -1,3 +1,4 @@
+import { FiCommand } from "react-icons/fi";
 import React from "react";
 import { LuColumns3 } from "react-icons/lu";
 import { DocsHeader } from "@/components/website/docs-header";
@@ -23,6 +24,12 @@ const components = [
     description: "Expandable questions with keyboard-friendly controls.",
     href: "/docs/faq-accordion",
     icon: List,
+  },
+  {
+    title: "Command Palette",
+    description: "Find and run actions with instant filtering and keyboard navigation.",
+    href: "/docs/command-palette",
+    icon: FiCommand,
   },
   {
     title: "Spotlight Card",

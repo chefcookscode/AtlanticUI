@@ -1,6 +1,16 @@
 import Link from "next/link";
+import { CodeTabs } from "@/components/ui/code-tabs";
 
 export const metadata = { title: "Installation | AtlanticUI" };
+
+function installCommands(packages: string) {
+  return [
+    { label: "npm", code: `npm install ${packages}` },
+    { label: "pnpm", code: `pnpm add ${packages}` },
+    { label: "Yarn", code: `yarn add ${packages}` },
+    { label: "Bun", code: `bun add ${packages}` },
+  ];
+}
 
 export default function InstallationPage() {
   return (
@@ -13,17 +23,19 @@ export default function InstallationPage() {
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">Install packages</h2>
         <p className="text-neutral-300">
-          <Link href="/docs/faq-accordion" className="underline underline-offset-4">FAQ Accordion</Link> uses
-          native HTML and needs no additional packages.
+          <Link href="/docs/code-tabs" className="underline underline-offset-4">Code Tabs</Link>,{" "}
+          <Link href="/docs/comparison-slider" className="underline underline-offset-4">Comparison Slider</Link>,{" "}
+          <Link href="/docs/faq-accordion" className="underline underline-offset-4">FAQ Accordion</Link> and{" "}
+          <Link href="/docs/segmented-control" className="underline underline-offset-4">Segmented Control</Link>{" "}
+          need no additional packages.
         </p>
         <p>For Spotlight Card, run</p>
-        <pre className="overflow-x-auto rounded-lg border border-neutral-800 bg-neutral-950 p-4 text-sm">
-          <code>npm install clsx tailwind-merge</code>
-        </pre>
+        <CodeTabs label="Spotlight Card installation" tabs={installCommands("clsx tailwind-merge")} />
         <p>For Bento Grid, Stacked Card Gallery, Expandable Navbar, or Morphing Dropdown, run</p>
-        <pre className="overflow-x-auto rounded-lg border border-neutral-800 bg-neutral-950 p-4 text-sm">
-          <code>npm install clsx tailwind-merge framer-motion</code>
-        </pre>
+        <CodeTabs
+          label="Motion component installation"
+          tabs={installCommands("clsx tailwind-merge framer-motion")}
+        />
       </section>
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">Set up the class name helper</h2>

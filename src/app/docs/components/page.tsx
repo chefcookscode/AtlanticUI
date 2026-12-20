@@ -10,6 +10,7 @@ import { ProgressStepperDemo } from "@/components/demos/progress-stepper-demo";
 import { StackedGalleryDemo } from "@/components/demos/stacked-gallery-demo";
 import { CommandPaletteDemo } from "@/components/demos/command-palette-demo";
 import { Spotlight } from "@/components/ui/spotlight";
+import { StarRatingDemo } from "@/components/demos/star-rating-demo";
 import { SegmentedControlDemo } from "@/components/demos/segmented-control-demo";
 
 export const metadata = { title: "Components | AtlanticUI" };
@@ -32,6 +33,7 @@ const previews = [
   },
   { title: "FAQ Accordion", slug: "faq-accordion", demo: <FaqAccordionDemo /> },
   { title: "Bento Grid", slug: "bento-grid", demo: <BentoGridDemo /> },
+  { title: "Star Rating", slug: "star-rating", demo: <StarRatingDemo /> },
   { title: "Segmented Control", slug: "segmented-control", demo: <SegmentedControlDemo /> },
   { title: "Progress Stepper", slug: "progress-stepper", demo: <ProgressStepperDemo /> },
   { title: "Stacked Card Gallery", slug: "stacked-gallery", demo: <StackedGalleryDemo /> },

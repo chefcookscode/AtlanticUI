@@ -5,9 +5,9 @@ import { comparisonSliderCode } from "@/lib/code-snippets";
 export const metadata = { title: "Comparison Slider | AtlanticUI" };
 
 const example = `<ComparisonSlider
-  label="Compare the original photo with the retouched portrait"
-  before={<img src="/original.jpg" alt="" className="size-full object-cover" />}
-  after={<img src="/retouched.jpg" alt="" className="size-full object-cover" />}
+  label="Compare the old and new dashboard layouts"
+  before={<img src="/before.png" alt="" className="size-full object-contain" />}
+  after={<img src="/after.png" alt="" className="size-full object-contain" />}
   defaultPosition={40}
 />`;
 
@@ -22,10 +22,19 @@ export default function ComparisonSliderPage() {
       <ComponentPreview code={comparisonSliderCode}>
         <ComparisonSliderDemo />
       </ComponentPreview>
-      <h2 className="text-xl font-semibold">Usage</h2>
+      <h2 className="text-xl font-semibold">Compare your own screenshots</h2>
+      <p className="mt-2 text-neutral-300">
+        Open <strong>Try your own images</strong> and choose a file for each side. Fit image shows the whole
+        screenshot. Fill frame crops the edges to cover the frame. Swap sides to reverse the comparison or
+        reset to clear the files and restore the landscape.
+      </p>
+      <p className="mt-2 text-neutral-400">
+        Files stay in this browser tab. The example below uses placeholder paths for images in your project.
+      </p>
+      <h2 className="mt-8 text-xl font-semibold">Usage</h2>
       <p className="mt-2 text-neutral-300">
         Copy the component into your React project with Tailwind CSS. Give it a descriptive
-        label and two non-interactive visuals with matching dimensions.
+        label and two non-interactive visuals with matching dimensions. Use <code>object-cover</code> for Fill frame.
       </p>
       <pre className="mt-4 overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-950 p-4 text-sm text-neutral-200">
         <code>{example}</code>

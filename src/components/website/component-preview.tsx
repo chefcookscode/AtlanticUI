@@ -17,6 +17,7 @@ export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
   const filename = `${pathname.split("/").filter(Boolean).pop() || "component"}.tsx`;
   const [activeTab, setActiveTab] = useState<"preview" | "code">("preview");
   const [wrapLines, setWrapLines] = useState(false);
+  const [lineNumbers, setLineNumbers] = useState(false);
   const [copyState, setCopyState] = useState<"idle" | "copying" | "copied" | "failed">("idle");
   const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -110,6 +111,15 @@ export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
                 Wrap lines
                 <span aria-hidden="true">{wrapLines ? " · On" : " · Off"}</span>
               </button>
+              <button
+                type="button"
+                aria-pressed={lineNumbers}
+                onClick={() => setLineNumbers((shown) => !shown)}
+                className="rounded-md border border-neutral-700 px-3 py-1.5 text-xs text-neutral-300 hover:bg-neutral-900 aria-pressed:bg-neutral-800 aria-pressed:text-white focus-visible:outline-2 focus-visible:outline-orange-400"
+              >
+                Line numbers
+                <span aria-hidden="true">{lineNumbers ? " · On" : " · Off"}</span>
+              </button>
               <a
                 href={`data:text/plain;charset=utf-8,${encodeURIComponent(code)}`}
                 download={filename}
@@ -121,6 +131,10 @@ export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
             </div>
             <SyntaxHighlighter
               language="typescript"
+              showLineNumbers={lineNumbers}
+              wrapLines={lineNumbers}
+              lineProps={{ style: { display: "block" } }}
+              lineNumberStyle={{ color: "#a3a3a3", fontVariantNumeric: "tabular-nums" }}
               wrapLongLines={wrapLines}
               codeTagProps={{
                 className: "language-typescript",

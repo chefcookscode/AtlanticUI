@@ -1,6 +1,7 @@
 import { FiCommand } from "react-icons/fi";
 import React from "react";
 import { LuColumns3 } from "react-icons/lu";
+import { HiOutlineTag } from "react-icons/hi2";
 import { DocsHeader } from "@/components/website/docs-header";
 import { PiStar } from "react-icons/pi";
 import { HeroSection } from "@/components/website/hero-section";
@@ -38,6 +39,12 @@ const components = [
     description: "Radial tracking gradient light effect for feature highlights.",
     href: "/docs/spotlight",
     icon: Sparkles,
+  },
+  {
+    title: "Tag Input",
+    description: "Turn typed or pasted labels into removable tags with duplicate checks.",
+    href: "/docs/tag-input",
+    icon: HiOutlineTag,
   },
   {
     title: "Bento Grid",

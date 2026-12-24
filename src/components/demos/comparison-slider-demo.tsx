@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { ComparisonSlider } from "@/components/ui/comparison-slider";
+import { ImageComparison } from "./image-comparison";
 
 function AlpineLake({ night = false }: { night?: boolean }) {
   const id = useId();
@@ -54,16 +54,5 @@ function AlpineLake({ night = false }: { night?: boolean }) {
 }
 
 export function ComparisonSliderDemo() {
-  return (
-    <div className="mx-auto w-full max-w-2xl px-1">
-      <ComparisonSlider
-        label="Compare the same alpine lake at sunrise and midnight"
-        before={<AlpineLake />}
-        after={<AlpineLake night />}
-        beforeLabel="Sunrise"
-        afterLabel="Midnight"
-        className="aspect-[4/3] sm:aspect-[2/1]"
-      />
-    </div>
-  );
+  return <ImageComparison sunrise={<AlpineLake />} midnight={<AlpineLake night />} />;
 }

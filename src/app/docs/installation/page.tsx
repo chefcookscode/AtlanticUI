@@ -21,37 +21,59 @@ export default function InstallationPage() {
         Choose the setup below for the component you want to copy.
       </p>
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Install packages</h2>
-        <p className="text-neutral-300">
-          <Link href="/docs/code-tabs" className="underline underline-offset-4">Code Tabs</Link>,{" "}
-          <Link href="/docs/comparison-slider" className="underline underline-offset-4">Comparison Slider</Link>,{" "}
-          <Link href="/docs/faq-accordion" className="underline underline-offset-4">FAQ Accordion</Link> and{" "}
-          <Link href="/docs/segmented-control" className="underline underline-offset-4">Segmented Control</Link>{" "}
-          need no additional packages.
-        </p>
-        <p>For Spotlight Card, run</p>
+        <h2 className="text-xl font-semibold">No extra packages</h2>
+        <p className="text-neutral-300">Skip straight to the source for these components.</p>
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {[
+            ["Code Tabs", "code-tabs"],
+            ["Command Palette", "command-palette"],
+            ["Comparison Slider", "comparison-slider"],
+            ["FAQ Accordion", "faq-accordion"],
+            ["Progress Stepper", "progress-stepper"],
+            ["Segmented Control", "segmented-control"],
+            ["Star Rating", "star-rating"],
+          ].map(([name, slug]) => (
+            <li key={slug}>
+              <Link className="underline underline-offset-4" href={`/docs/${slug}`}>{name}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold">Components that use the class name helper</h2>
+        <p>Choose one command for your component, then add the helper below.</p>
+        <h3 className="font-medium">
+          <Link href="/docs/spotlight" className="underline underline-offset-4">Spotlight Card</Link>
+        </h3>
         <CodeTabs label="Spotlight Card installation" tabs={installCommands("clsx tailwind-merge")} />
-        <p>For Bento Grid, Stacked Card Gallery, Expandable Navbar, or Morphing Dropdown, run</p>
+        <h3 className="font-medium">
+          <Link href="/docs/bento-grid" className="underline underline-offset-4">Bento Grid</Link>,{" "}
+          <Link href="/docs/stacked-gallery" className="underline underline-offset-4">Stacked Card Gallery</Link>,{" "}
+          <Link href="/docs/expandable-navbar" className="underline underline-offset-4">Expandable Navbar</Link> and{" "}
+          <Link href="/docs/morphing-dropdown" className="underline underline-offset-4">Morphing Dropdown</Link>
+        </h3>
         <CodeTabs
           label="Motion component installation"
           tabs={installCommands("clsx tailwind-merge framer-motion")}
         />
-      </section>
-      <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Set up the class name helper</h2>
+        <h3 className="font-medium">Set up the class name helper</h3>
         <p className="leading-relaxed text-neutral-300">
-          If the snippet imports <code>cn</code> from <code>@/lib/utils</code>, reuse your existing
-          helper or add this function to <code>src/lib/utils.ts</code> when <code>@</code> points
-          to <code>src</code>. Adjust the import if your project uses another path.
+          Reuse your existing <code>cn</code> helper or add this function to{" "}
+          <code>src/lib/utils.ts</code> if <code>@</code> points to <code>src</code>.
+          Adjust the import if your project uses another path.
         </p>
-        <pre className="overflow-x-auto rounded-lg border border-neutral-800 bg-neutral-950 p-4 text-sm">
-          <code>{`import { type ClassValue, clsx } from "clsx";
+        <CodeTabs
+          label="Class name helper"
+          tabs={[{
+            label: "src/lib/utils.ts",
+            code: `import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
-}`}</code>
-        </pre>
+}`,
+          }]}
+        />
       </section>
       <h2 className="text-xl font-semibold">Add the component</h2>
       <ol className="list-decimal space-y-3 pl-5 leading-relaxed text-neutral-300">

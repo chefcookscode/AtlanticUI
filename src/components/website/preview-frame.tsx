@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Maximize2 } from "lucide-react";
+import { Maximize2, RotateCcw } from "lucide-react";
 
 const sizeButton =
   "inline-flex min-h-8 items-center justify-center gap-1.5 rounded-md border border-neutral-800 px-2.5 text-xs text-neutral-300 hover:bg-neutral-900 aria-pressed:border-neutral-700 aria-pressed:bg-neutral-800 aria-pressed:text-white focus-visible:outline-2 focus-visible:outline-orange-400";
@@ -10,6 +10,7 @@ export function PreviewFrame({ children }: { children: ReactNode }) {
   const frame = useRef<HTMLDivElement>(null);
   const [available, setAvailable] = useState(0);
   const [custom, setCustom] = useState<number | null>(null);
+  const [revision, setRevision] = useState(0);
   const width = custom ?? available;
   const overflowing = width > available;
 
@@ -45,7 +46,7 @@ export function PreviewFrame({ children }: { children: ReactNode }) {
               {width} px
             </span>
           </label>
-          <div role="group" aria-label="Preview width presets" className="flex flex-wrap gap-1.5">
+          <div role="group" aria-label="Preview controls" className="flex flex-wrap gap-1.5">
             {[320, 480].map((size) => (
               <button
                 key={size}
@@ -66,6 +67,17 @@ export function PreviewFrame({ children }: { children: ReactNode }) {
               <Maximize2 aria-hidden="true" className="size-3" />
               Fit
             </button>
+            <button
+              type="button"
+              onClick={() => setRevision((current) => current + 1)}
+              className={sizeButton}
+            >
+              <RotateCcw aria-hidden="true" className="size-3" />
+              Restart demo
+            </button>
+            <span role="status" className="sr-only">
+              {revision > 0 && `Demo restarted (${revision})`}
+            </span>
           </div>
         </div>
       )}
@@ -80,6 +92,7 @@ export function PreviewFrame({ children }: { children: ReactNode }) {
         className="overflow-x-auto overscroll-x-contain rounded-lg border border-neutral-800/60 bg-black/40 p-4 focus-visible:outline-2 focus-visible:outline-orange-400"
       >
         <div
+          key={revision}
           style={{ width: custom ?? "100%" }}
           className="relative mx-auto flex min-h-[266px] items-center justify-center-safe rounded-md data-[narrow=true]:outline data-[narrow=true]:outline-offset-4 data-[narrow=true]:outline-dashed data-[narrow=true]:outline-neutral-700"
           data-narrow={width < available}

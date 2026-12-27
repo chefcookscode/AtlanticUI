@@ -29,6 +29,7 @@ const docNavigation: DocNavGroup[] = [
     category: "Components",
     items: [
       { title: "All components", slug: "components" },
+      { title: "Copy Field", slug: "copy-field", isNew: true },
       { title: "Code Tabs", slug: "code-tabs", isNew: true },
       { title: "Comparison Slider", slug: "comparison-slider", isNew: true },
       { title: "Command Palette", slug: "command-palette", isNew: true },

@@ -299,6 +299,8 @@ export function CommandPalette({
   );
 }`;
 
+export const disclosureCode = "\"use client\";\n\nimport { type ReactNode } from \"react\";\n\nexport function Disclosure({ title, children, defaultOpen = false }: {\n  title: string; children: ReactNode; defaultOpen?: boolean;\n}) {\n  return (\n    <details open={defaultOpen} className=\"group mx-auto max-w-lg rounded-xl border border-neutral-700 bg-neutral-900\">\n      <summary className=\"flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl p-4 font-medium\">\n        {title}\n        <span aria-hidden=\"true\" className=\"text-xl text-orange-300 motion-safe:transition-transform group-open:rotate-45\">+</span>\n      </summary>\n      <div className=\"border-t border-neutral-800 p-4 text-sm leading-relaxed text-neutral-300\">{children}</div>\n    </details>\n  );\n}\n";
+
 export const spotlightCode = `"use client";
 
 import React, { useRef, useState } from "react";

@@ -32,6 +32,7 @@ const docNavigation: DocNavGroup[] = [
       { title: "Code Tabs", slug: "code-tabs", isNew: true },
       { title: "Comparison Slider", slug: "comparison-slider", isNew: true },
       { title: "Command Palette", slug: "command-palette", isNew: true },
+      { title: "Disclosure", slug: "disclosure", isNew: true },
       { title: "Spotlight Card", slug: "spotlight" },
       { title: "File Tree", slug: "file-tree", isNew: true },
       { title: "FAQ Accordion", slug: "faq-accordion", isNew: true },

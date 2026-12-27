@@ -1,6 +1,7 @@
 import { FileTreeDemo } from "@/components/demos/file-tree-demo";
 import { FaqAccordionDemo } from "@/components/demos/faq-accordion-demo";
 import Link from "next/link";
+import { DisclosureDemo } from "@/components/demos/disclosure-demo";
 import { ArrowUpRight } from "lucide-react";
 import { TagInputDemo } from "@/components/demos/tag-input-demo";
 import { BentoGridDemo } from "@/components/demos/bento-grid-demo";
@@ -21,6 +22,7 @@ const previews = [
   { title: "Code Tabs", slug: "code-tabs", demo: <CodeTabsDemo /> },
   { title: "Comparison Slider", slug: "comparison-slider", demo: <ComparisonSliderDemo /> },
   { title: "Command Palette", slug: "command-palette", demo: <CommandPaletteDemo /> },
+  { title: "Disclosure", slug: "disclosure", demo: <DisclosureDemo /> },
   {
     title: "Spotlight Card",
     slug: "spotlight",

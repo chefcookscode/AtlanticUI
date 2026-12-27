@@ -1,5 +1,6 @@
 import { FileTreeDemo } from "@/components/demos/file-tree-demo";
 import { FaqAccordionDemo } from "@/components/demos/faq-accordion-demo";
+import { SearchFieldDemo } from "@/components/demos/search-field-demo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { TagInputDemo } from "@/components/demos/tag-input-demo";
@@ -20,6 +21,7 @@ export const metadata = { title: "Components | AtlanticUI" };
 const previews = [
   { title: "Code Tabs", slug: "code-tabs", demo: <CodeTabsDemo /> },
   { title: "Comparison Slider", slug: "comparison-slider", demo: <ComparisonSliderDemo /> },
+  { title: "Search Field", slug: "search-field", demo: <SearchFieldDemo /> },
   { title: "Command Palette", slug: "command-palette", demo: <CommandPaletteDemo /> },
   {
     title: "Spotlight Card",

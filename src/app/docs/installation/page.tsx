@@ -29,6 +29,8 @@ export default function InstallationPage() {
             ["Command Palette", "command-palette"],
             ["Comparison Slider", "comparison-slider"],
             ["FAQ Accordion", "faq-accordion"],
+            ["File Tree", "file-tree"],
+            ["Tag Input", "tag-input"],
             ["Progress Stepper", "progress-stepper"],
             ["Segmented Control", "segmented-control"],
             ["Star Rating", "star-rating"],
@@ -81,6 +83,21 @@ export function cn(...inputs: ClassValue[]) {
         <li>Check the imports and adjust any path aliases to match your project.</li>
         <li>Import the component where you need it and customize its props and styles.</li>
       </ol>
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold">Troubleshooting</h2>
+        <details>
+          <summary className="cursor-pointer font-medium">Cannot resolve @/lib/utils</summary>
+          <p className="mt-2 text-neutral-300">Check where your TypeScript paths map @/*. If the helper sits beside your component, change the import to <code>./utils</code>.</p>
+        </details>
+        <details>
+          <summary className="cursor-pointer font-medium">Event handlers cannot cross a server boundary</summary>
+          <p className="mt-2 text-neutral-300">In the Next.js App Router, put state and callbacks together in a client wrapper. Keep <code>&quot;use client&quot;</code> above its imports and render that wrapper from your server page.</p>
+        </details>
+        <details>
+          <summary className="cursor-pointer font-medium">Markup appears without styles</summary>
+          <p className="mt-2 text-neutral-300">Check that the page loads your Tailwind stylesheet. Try a static class like <code>p-4</code> in the same file and make sure Tailwind scans the directory where you saved the source.</p>
+        </details>
+      </section>
       <Link className="inline-block underline underline-offset-4 hover:text-white" href="/docs/spotlight">
         Start with the Spotlight Card
       </Link>

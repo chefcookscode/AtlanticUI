@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
 import {
@@ -9,7 +11,16 @@ import {
 } from "lucide-react";
 
 export function BentoGridDemo() {
+  const [featured, setFeatured] = React.useState(true);
   return (
+    <div className="w-full space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" aria-pressed={featured} onClick={() => setFeatured(!featured)}
+          className="rounded-lg border border-neutral-700 px-3 py-2 text-sm aria-pressed:border-orange-300">
+          Wide featured cards
+        </button>
+        <code className="text-xs">{featured ? "md:col-span-2" : "Default span"}</code>
+      </div>
     <BentoGrid className="max-w-4xl mx-auto">
       {items.map((item, i) => (
         <BentoGridItem
@@ -18,10 +29,11 @@ export function BentoGridDemo() {
           description={item.description}
           header={item.header}
           icon={item.icon}
-          className={i === 0 || i === 3 ? "md:col-span-2" : ""}
+          className={featured && (i === 0 || i === 3) ? "md:col-span-2" : ""}
         />
       ))}
     </BentoGrid>
+    </div>
   );
 }
 

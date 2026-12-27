@@ -1,3 +1,5 @@
+import { LayoutComparison } from "@/components/demos/layout-comparison";
+import { CodeTabs } from "@/components/ui/code-tabs";
 import { ComparisonSliderDemo } from "@/components/demos/comparison-slider-demo";
 import { ComponentPreview } from "@/components/website/component-preview";
 import { comparisonSliderCode } from "@/lib/code-snippets";
@@ -44,6 +46,20 @@ export default function ComparisonSliderPage() {
         default). Set <code>beforeLabel</code> and <code>afterLabel</code> to rename the two views.
         Pass a height or aspect ratio in <code>className</code> to replace the default 16:9 frame.
       </p>
+      <section className="mt-10 min-w-0 space-y-4 border-t border-neutral-800 pt-6">
+        <h2 className="text-xl font-semibold">A live layout comparison</h2>
+        <p className="text-sm leading-relaxed text-neutral-300">Compare two versions of a card using React elements instead of screenshots. Drag the divider to inspect changes in spacing and hierarchy.</p>
+        <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-4">
+          <LayoutComparison />
+        </div>
+        <details>
+          <summary className="mb-3 cursor-pointer text-sm font-medium">View and copy this example</summary>
+          <CodeTabs label="A live layout comparison source" tabs={[{
+            label: "layout-comparison.tsx",
+            code: "\"use client\";\n\nimport { ComparisonSlider } from \"./comparison-slider\";\n\nfunction Card({ compact }: { compact: boolean }) {\n  return (\n    <div className={\"flex size-full flex-col justify-center \" +\n      (compact ? \"gap-1 bg-neutral-900 p-4\" : \"gap-4 bg-neutral-800 p-8\")}>\n      <p className=\"text-xs uppercase tracking-wider text-neutral-300\">Activity</p>\n      <p className={compact ? \"text-xl\" : \"text-3xl font-bold\"}>284 visits</p>\n      <div className=\"h-2 w-2/3 rounded-full bg-orange-300\" />\n    </div>\n  );\n}\n\nexport function LayoutComparison() {\n  return (\n    <ComparisonSlider label=\"Compare card spacing\" beforeLabel=\"Compact\" afterLabel=\"Spacious\"\n      before={<Card compact />} after={<Card compact={false} />} />\n  );\n}\n",
+          }]} />
+        </details>
+      </section>
     </article>
   );
 }

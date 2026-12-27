@@ -1,8 +1,13 @@
+"use client";
+
+import { useState } from "react";
 import { CodeTabs } from "@/components/ui/code-tabs";
 
-const gradient = "linear-gradient(115deg, #1e1542 4%, #994c90 42%, #f77755 72%, #ffdf96)";
+const stops = " #1e1542 4%, #994c90 42%, #f77755 72%, #ffdf96";
 
 export function CodeTabsDemo() {
+  const [angle, setAngle] = useState(115);
+  const gradient = "linear-gradient(" + angle + "deg," + stops + ")";
   return (
     <div className="mx-auto w-full min-w-0 max-w-xl space-y-3">
       <div
@@ -11,6 +16,15 @@ export function CodeTabsDemo() {
         style={{ backgroundImage: gradient }}
         className="h-28 rounded-xl"
       />
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        <label className="flex min-w-0 flex-1 items-center gap-3">
+          <span className="min-w-24 tabular-nums">Angle {angle}°</span>
+          <input className="min-w-0 flex-1" type="range" min={0} max={360} value={angle}
+            onChange={event => setAngle(event.target.valueAsNumber)} />
+        </label>
+        <button type="button" className="rounded-lg border border-neutral-700 px-3 py-2"
+          onClick={() => setAngle(115)}>Reset angle</button>
+      </div>
       <CodeTabs
         label="Sunset gradient syntax"
         tabs={[

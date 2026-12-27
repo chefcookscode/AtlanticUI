@@ -1,3 +1,4 @@
+import { CopyFieldDemo } from "@/components/demos/copy-field-demo";
 import { FileTreeDemo } from "@/components/demos/file-tree-demo";
 import { FaqAccordionDemo } from "@/components/demos/faq-accordion-demo";
 import Link from "next/link";
@@ -18,6 +19,7 @@ import { SegmentedControlDemo } from "@/components/demos/segmented-control-demo"
 export const metadata = { title: "Components | AtlanticUI" };
 
 const previews = [
+  { title: "Copy Field", slug: "copy-field", demo: <CopyFieldDemo /> },
   { title: "Code Tabs", slug: "code-tabs", demo: <CodeTabsDemo /> },
   { title: "Comparison Slider", slug: "comparison-slider", demo: <ComparisonSliderDemo /> },
   { title: "Command Palette", slug: "command-palette", demo: <CommandPaletteDemo /> },

@@ -89,6 +89,12 @@ export function FaqAccordionDemo() {
     setIndex(items.length);
   }
 
+  function duplicate() {
+    const copy = { ...current, id: "faq-" + nextId.current++ };
+    setItems([...items.slice(0, index + 1), copy, ...items.slice(index + 1)]);
+    setIndex(index + 1);
+  }
+
   function remove() {
     setItems(items.filter((_, i) => i !== index));
     setIndex(Math.max(0, index - 1));
@@ -147,6 +153,9 @@ export function ProductFaq() {
             </button>
             <button type="button" aria-label="Move question down" disabled={index === items.length - 1} onClick={() => move(index + 1)} className={button}>
               <ArrowDown aria-hidden="true" className="size-4" />
+            </button>
+            <button type="button" onClick={duplicate} className={button}>
+              <Copy aria-hidden="true" className="size-3.5" /> Duplicate
             </button>
             <button type="button" disabled={items.length === 1} onClick={remove} className={button}>
               <Trash2 aria-hidden="true" className="size-3.5" /> Remove

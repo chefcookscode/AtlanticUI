@@ -3,6 +3,7 @@ import { FaqAccordionDemo } from "@/components/demos/faq-accordion-demo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { TagInputDemo } from "@/components/demos/tag-input-demo";
+import { SwitchRowDemo } from "@/components/demos/switch-row-demo";
 import { BentoGridDemo } from "@/components/demos/bento-grid-demo";
 import { CodeTabsDemo } from "@/components/demos/code-tabs-demo";
 import { ComparisonSliderDemo } from "@/components/demos/comparison-slider-demo";
@@ -34,6 +35,7 @@ const previews = [
     ),
   },
   { title: "File Tree", slug: "file-tree", demo: <FileTreeDemo /> },
+  { title: "Switch Row", slug: "switch-row", demo: <SwitchRowDemo /> },
   { title: "FAQ Accordion", slug: "faq-accordion", demo: <FaqAccordionDemo /> },
   { title: "Tag Input", slug: "tag-input", demo: <TagInputDemo /> },
   { title: "Bento Grid", slug: "bento-grid", demo: <BentoGridDemo /> },

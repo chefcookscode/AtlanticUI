@@ -34,6 +34,7 @@ const docNavigation: DocNavGroup[] = [
       { title: "Command Palette", slug: "command-palette", isNew: true },
       { title: "Spotlight Card", slug: "spotlight" },
       { title: "File Tree", slug: "file-tree", isNew: true },
+      { title: "Switch Row", slug: "switch-row", isNew: true },
       { title: "FAQ Accordion", slug: "faq-accordion", isNew: true },
       { title: "Tag Input", slug: "tag-input", isNew: true },
       { title: "Bento Grid", slug: "bento-grid" },

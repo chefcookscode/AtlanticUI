@@ -1238,6 +1238,8 @@ export function FileTree({ label, ...props }: FileTreeProps) {
   );
 }`;
 
+export const filterChipsCode = "\"use client\";\n\nexport function FilterChips({ label, options, value, onChange }: {\n  label: string; options: readonly string[]; value: readonly string[]; onChange: (next: string[]) => void;\n}) {\n  return (\n    <div role=\"group\" aria-label={label} className=\"flex flex-wrap items-center justify-center gap-2\">\n      {options.map(option => {\n        const active = value.includes(option);\n        return (\n          <button type=\"button\" key={option} aria-pressed={active}\n            onClick={() => onChange(active ? value.filter(item => item !== option) : [...value, option])}\n            className=\"rounded-full border border-neutral-700 px-4 py-2 text-sm aria-pressed:bg-white aria-pressed:text-black\">\n            {active && <span aria-hidden=\"true\">✓ </span>}{option}\n          </button>\n        );\n      })}\n      <button type=\"button\" disabled={!value.length} onClick={() => onChange([])}\n        className=\"p-2 text-sm underline disabled:opacity-40\">Clear all</button>\n    </div>\n  );\n}\n";
+
 export const faqAccordionCode = `import type { ReactNode } from "react";
 
 export interface FaqItem {

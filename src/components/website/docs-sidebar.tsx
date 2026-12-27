@@ -42,6 +42,7 @@ const docNavigation: DocNavGroup[] = [
       { title: "Progress Stepper", slug: "progress-stepper", isNew: true },
       { title: "Stacked Card Gallery", slug: "stacked-gallery" },
       { title: "Expandable Navbar", slug: "expandable-navbar", isNew: true },
+      { title: "Filter Chips", slug: "filter-chips", isNew: true },
       { title: "Morphing Dropdown", slug: "morphing-dropdown", isNew: true },
     ],
   },

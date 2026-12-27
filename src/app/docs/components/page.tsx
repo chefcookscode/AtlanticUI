@@ -11,6 +11,7 @@ import { MorphingDropdownDemo } from "@/components/demos/morphing-dropdown-demo"
 import { ProgressStepperDemo } from "@/components/demos/progress-stepper-demo";
 import { StackedGalleryDemo } from "@/components/demos/stacked-gallery-demo";
 import { CommandPaletteDemo } from "@/components/demos/command-palette-demo";
+import { FilterChipsDemo } from "@/components/demos/filter-chips-demo";
 import { Spotlight } from "@/components/ui/spotlight";
 import { StarRatingDemo } from "@/components/demos/star-rating-demo";
 import { SegmentedControlDemo } from "@/components/demos/segmented-control-demo";
@@ -42,6 +43,7 @@ const previews = [
   { title: "Progress Stepper", slug: "progress-stepper", demo: <ProgressStepperDemo /> },
   { title: "Stacked Card Gallery", slug: "stacked-gallery", demo: <StackedGalleryDemo /> },
   { title: "Expandable Navbar", slug: "expandable-navbar", demo: <ExpandableNavbarDemo /> },
+  { title: "Filter Chips", slug: "filter-chips", demo: <FilterChipsDemo /> },
   {
     title: "Morphing Dropdown",
     slug: "morphing-dropdown",

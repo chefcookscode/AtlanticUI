@@ -1,6 +1,7 @@
+import Link from "next/link";
 import React from "react";
 import { MorphingDropdownNav, DropdownSection } from "@/components/ui/morphing-dropdown-nav";
-import { Shield, Zap, Layers, Sparkles, Code2, Rocket } from "lucide-react";
+import { Shield, Zap, Code2, Rocket } from "lucide-react";
 
 const sections: DropdownSection[] = [
   {
@@ -12,20 +13,20 @@ const sections: DropdownSection[] = [
           Platform Primitives
         </h4>
         <div className="grid grid-cols-1 gap-3">
-          <a href="#" className="flex items-start space-x-3 p-2 rounded-lg hover:bg-neutral-800/60 transition">
+          <Link href="/docs/spotlight" className="flex items-start space-x-3 p-2 rounded-lg hover:bg-neutral-800/60 transition">
             <Zap className="h-5 w-5 text-orange-400 mt-0.5 shrink-0" />
             <div>
-              <p className="text-sm font-semibold text-white">Motion Engine</p>
-              <p className="text-xs text-neutral-400">Spring physics tuned for 60FPS UI.</p>
+              <p className="text-sm font-semibold text-white">Spotlight Card</p>
+              <p className="text-xs text-neutral-400">Try a pointer-driven glow.</p>
             </div>
-          </a>
-          <a href="#" className="flex items-start space-x-3 p-2 rounded-lg hover:bg-neutral-800/60 transition">
+          </Link>
+          <Link href="/docs/command-palette" className="flex items-start space-x-3 p-2 rounded-lg hover:bg-neutral-800/60 transition">
             <Shield className="h-5 w-5 text-orange-400 mt-0.5 shrink-0" />
             <div>
-              <p className="text-sm font-semibold text-white">Type Safe</p>
-              <p className="text-xs text-neutral-400">Strict TypeScript interface guarantees.</p>
+              <p className="text-sm font-semibold text-white">Command Palette</p>
+              <p className="text-xs text-neutral-400">Find actions with the keyboard.</p>
             </div>
-          </a>
+          </Link>
         </div>
       </div>
     ),
@@ -39,20 +40,20 @@ const sections: DropdownSection[] = [
           Documentation & Community
         </h4>
         <div className="grid grid-cols-2 gap-3">
-          <a href="#" className="flex items-start space-x-2.5 p-2 rounded-lg hover:bg-neutral-800/60 transition">
+          <Link href="/docs/components" className="flex items-start space-x-2.5 p-2 rounded-lg hover:bg-neutral-800/60 transition">
             <Code2 className="h-4 w-4 text-orange-400 mt-0.5" />
             <div>
               <p className="text-sm font-semibold text-white">Component Registry</p>
               <p className="text-xs text-neutral-400">Copy-paste primitives.</p>
             </div>
-          </a>
-          <a href="#" className="flex items-start space-x-2.5 p-2 rounded-lg hover:bg-neutral-800/60 transition">
+          </Link>
+          <Link href="/docs/installation" className="flex items-start space-x-2.5 p-2 rounded-lg hover:bg-neutral-800/60 transition">
             <Rocket className="h-4 w-4 text-orange-400 mt-0.5" />
             <div>
-              <p className="text-sm font-semibold text-white">Starters</p>
-              <p className="text-xs text-neutral-400">Next.js App Router templates.</p>
+              <p className="text-sm font-semibold text-white">Installation</p>
+              <p className="text-xs text-neutral-400">Set up your project.</p>
             </div>
-          </a>
+          </Link>
         </div>
       </div>
     ),
@@ -65,9 +66,9 @@ export function MorphingDropdownDemo() {
       <MorphingDropdownNav
         sections={sections}
         actions={
-          <button className="px-3.5 py-1.5 text-xs font-semibold text-white bg-orange-500 hover:bg-orange-600 rounded-lg transition">
+          <Link href="/docs/introduction" className="px-3.5 py-1.5 text-xs font-semibold text-white bg-orange-500 hover:bg-orange-600 rounded-lg transition">
             Get Started
-          </button>
+          </Link>
         }
       />
     </div>

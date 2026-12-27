@@ -62,6 +62,20 @@ export function SegmentedControlDemo() {
           </li>
         ))}
       </ul>
+      <details className="mt-4 rounded-lg border border-neutral-800 p-3 text-sm">
+        <summary className="cursor-pointer">View deployment data</summary>
+        <table className="mt-3 w-full text-left tabular-nums">
+          <caption className="sr-only">Deployments by {period}</caption>
+          <thead><tr><th scope="col">Period</th><th scope="col" className="text-right">Deployments</th></tr></thead>
+          <tbody>{labels.map((label, i) => (
+            <tr key={label} className="border-t border-neutral-800">
+              <th scope="row" className="py-1 font-normal">{label}</th>
+              <td className="text-right">{counts[i]}</td>
+            </tr>
+          ))}</tbody>
+          <tfoot><tr><th scope="row">Total</th><td className="text-right">{total}</td></tr></tfoot>
+        </table>
+      </details>
       <p className="mt-4 text-xs text-neutral-400">
         Peak <strong className="font-medium text-orange-300">{labels[counts.indexOf(peak)]} · {peak}</strong>
       </p>

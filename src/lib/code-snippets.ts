@@ -346,6 +346,8 @@ export const Spotlight = ({
   );
 };`;
 
+export const breadcrumbsCode = "\"use client\";\n\nexport function Breadcrumbs({ items, label = \"Breadcrumb\" }: {\n  items: readonly { label: string; href: string }[]; label?: string;\n}) {\n  if (!items.length) return null;\n  return (\n    <nav aria-label={label}>\n      <ol className=\"flex flex-wrap items-center gap-2 text-sm\">\n        {items.map((item, index) => (\n          <li key={item.href} className=\"flex min-w-0 items-center gap-2 wrap-anywhere\">\n            {index > 0 && <span aria-hidden=\"true\" className=\"text-neutral-500\">/</span>}\n            {index === items.length - 1\n              ? <span aria-current=\"page\" className=\"font-semibold\">{item.label}</span>\n              : <a href={item.href} className=\"text-neutral-300 underline-offset-4 hover:underline\">{item.label}</a>}\n          </li>\n        ))}\n      </ol>\n    </nav>\n  );\n}\n";
+
 export const tagInputCode = `"use client";
 
 import { useId, useRef, useState } from "react";

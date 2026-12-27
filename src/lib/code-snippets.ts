@@ -458,6 +458,8 @@ export function TagInput({ label, value, onChange, maxTags, name }: TagInputProp
   );
 }`;
 
+export const switchRowCode = "\"use client\";\n\nimport { useId } from \"react\";\n\nexport function SwitchRow({ label, description, checked, onChange, name, disabled }: {\n  label: string; description?: string; checked: boolean; onChange: (value: boolean) => void;\n  name?: string; disabled?: boolean;\n}) {\n  const id = useId();\n  return (\n    <label className=\"mx-auto flex max-w-md cursor-pointer items-center justify-between gap-5 rounded-xl border border-neutral-700 p-4 has-disabled:opacity-50\">\n      <span>\n        <span id={id} className=\"font-medium\">{label}</span>\n        {description && <span id={id + \"-hint\"} className=\"mt-1 block text-sm text-neutral-400\">{description}</span>}\n      </span>\n      <input type=\"checkbox\" role=\"switch\" className=\"peer sr-only\" aria-labelledby={id}\n        aria-describedby={description ? id + \"-hint\" : undefined} disabled={disabled}\n        checked={checked} name={name} onChange={e => onChange(e.target.checked)} />\n      <span aria-hidden=\"true\" className=\"flex h-7 w-12 shrink-0 items-center rounded-full bg-neutral-700 p-1 peer-checked:bg-orange-300 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4\">\n        <span className={\"size-5 rounded-full motion-safe:transition-transform \" + (checked ? \"translate-x-5 bg-black\" : \"bg-white\")} />\n      </span>\n    </label>\n  );\n}\n";
+
 export const bentoGridCode = `"use client";
 
 import React from "react";

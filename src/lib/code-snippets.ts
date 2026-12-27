@@ -111,6 +111,8 @@ export function CodeTabs({ label, tabs }: { label: string; tabs: readonly CodeTa
   );
 }`;
 
+export const quantityStepperCode = "\"use client\";\n\nexport function QuantityStepper({ label, value, onChange, min = 0, max = 99, name }: {\n  label: string; value: number; onChange: (next: number) => void;\n  min?: number; max?: number; name?: string;\n}) {\n  const control = \"size-11 rounded-lg bg-neutral-800 text-xl disabled:opacity-35\";\n  return (\n    <div role=\"group\" aria-label={label} className=\"mx-auto w-fit space-y-2 text-center\">\n      <p className=\"text-sm text-neutral-300\">{label}</p>\n      <div className=\"flex items-center gap-3 rounded-xl border border-neutral-700 p-1\">\n        <button type=\"button\" className={control} aria-label={\"Decrease \" + label}\n          disabled={value <= min} onClick={() => onChange(value - 1)}>−</button>\n        <output className=\"min-w-12 text-lg tabular-nums\">{value}</output>\n        <button type=\"button\" className={control} aria-label={\"Increase \" + label}\n          disabled={value >= max} onClick={() => onChange(value + 1)}>+</button>\n      </div>\n      {name && <input type=\"hidden\" name={name} value={value} />}\n    </div>\n  );\n}\n";
+
 export const comparisonSliderCode = `"use client";
 
 import { useState, type ReactNode } from "react";

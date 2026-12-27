@@ -1,4 +1,5 @@
 import { FileTreeDemo } from "@/components/demos/file-tree-demo";
+import { QuantityStepperDemo } from "@/components/demos/quantity-stepper-demo";
 import { FaqAccordionDemo } from "@/components/demos/faq-accordion-demo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -19,6 +20,7 @@ export const metadata = { title: "Components | AtlanticUI" };
 
 const previews = [
   { title: "Code Tabs", slug: "code-tabs", demo: <CodeTabsDemo /> },
+  { title: "Quantity Stepper", slug: "quantity-stepper", demo: <QuantityStepperDemo /> },
   { title: "Comparison Slider", slug: "comparison-slider", demo: <ComparisonSliderDemo /> },
   { title: "Command Palette", slug: "command-palette", demo: <CommandPaletteDemo /> },
   {

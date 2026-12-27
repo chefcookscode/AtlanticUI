@@ -1172,6 +1172,8 @@ export function MorphingDropdownNav({
 }`;
 
 
+export const actionMenuCode = "\"use client\";\n\nimport { useId } from \"react\";\n\nexport function ActionMenu({ label, actions }: {\n  label: string; actions: readonly { label: string; run: () => void; disabled?: boolean }[];\n}) {\n  const id = useId();\n  return (\n    <div className=\"text-center\">\n      <button type=\"button\" popoverTarget={id} className=\"rounded-lg border border-neutral-700 bg-neutral-900 px-4 py-2\">\n        {label} <span aria-hidden=\"true\">⌄</span>\n      </button>\n      <div popover=\"auto\" id={id} role=\"group\" aria-label={label}\n        className=\"m-auto w-56 max-w-full rounded-xl border border-neutral-700 bg-neutral-950 p-2 text-white shadow-xl backdrop:bg-black/40\">\n        {actions.map(action => (\n          <button key={action.label} type=\"button\" popoverTarget={id} popoverTargetAction=\"hide\"\n            disabled={action.disabled} onClick={action.run}\n            className=\"block w-full rounded-lg p-3 text-left hover:bg-neutral-800 focus-visible:bg-neutral-800 disabled:opacity-40\">\n            {action.label}\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n";
+
 export const fileTreeCode = `"use client";
 
 import { ChevronRight, FileText, Folder } from "lucide-react";

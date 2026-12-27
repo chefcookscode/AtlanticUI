@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { TagInputDemo } from "@/components/demos/tag-input-demo";
 import { BentoGridDemo } from "@/components/demos/bento-grid-demo";
+import { CharacterCounterDemo } from "@/components/demos/character-counter-demo";
 import { CodeTabsDemo } from "@/components/demos/code-tabs-demo";
 import { ComparisonSliderDemo } from "@/components/demos/comparison-slider-demo";
 import { ExpandableNavbarDemo } from "@/components/demos/expandable-navbar-demo";
@@ -35,6 +36,7 @@ const previews = [
   },
   { title: "File Tree", slug: "file-tree", demo: <FileTreeDemo /> },
   { title: "FAQ Accordion", slug: "faq-accordion", demo: <FaqAccordionDemo /> },
+  { title: "Character Counter", slug: "character-counter", demo: <CharacterCounterDemo /> },
   { title: "Tag Input", slug: "tag-input", demo: <TagInputDemo /> },
   { title: "Bento Grid", slug: "bento-grid", demo: <BentoGridDemo /> },
   { title: "Star Rating", slug: "star-rating", demo: <StarRatingDemo /> },

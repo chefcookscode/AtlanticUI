@@ -589,6 +589,8 @@ export function StarRating({ label, value, onChange, name, required, disabled }:
   );
 }`;
 
+export const progressRingCode = "\"use client\";\n\nexport function ProgressRing({ label, value, max = 100 }: { label: string; value: number; max?: number }) {\n  const percent = max > 0 && Number.isFinite(value) ? Math.round(Math.min(1, Math.max(0, value / max)) * 100) : 0;\n  return (\n    <div role=\"progressbar\" aria-label={label} aria-valuenow={percent} className=\"mx-auto w-fit text-center\">\n      <div className=\"relative grid size-32 place-items-center\">\n        <svg viewBox=\"0 0 100 100\" className=\"absolute inset-0 -rotate-90\" fill=\"none\" strokeWidth=\"7\" aria-hidden=\"true\">\n          <circle cx=\"50\" cy=\"50\" r=\"44\" stroke=\"currentColor\" className=\"text-neutral-800\" />\n          <circle cx=\"50\" cy=\"50\" r=\"44\" stroke=\"currentColor\" pathLength=\"100\"\n            strokeDasharray=\"100\" strokeDashoffset={100 - percent} strokeLinecap={percent ? \"round\" : \"butt\"}\n            className=\"text-orange-300 motion-safe:transition-[stroke-dashoffset] motion-safe:duration-500\" />\n        </svg>\n        <span className=\"text-2xl font-semibold tabular-nums\">{percent}%</span>\n      </div>\n      <p className=\"mt-2 text-sm text-neutral-300\">{label}</p>\n    </div>\n  );\n}\n";
+
 export const segmentedControlCode = `"use client";
 
 import { useId } from "react";

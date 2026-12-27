@@ -36,6 +36,7 @@ const docNavigation: DocNavGroup[] = [
       { title: "File Tree", slug: "file-tree", isNew: true },
       { title: "FAQ Accordion", slug: "faq-accordion", isNew: true },
       { title: "Tag Input", slug: "tag-input", isNew: true },
+      { title: "Progress Ring", slug: "progress-ring", isNew: true },
       { title: "Bento Grid", slug: "bento-grid" },
       { title: "Star Rating", slug: "star-rating", isNew: true },
       { title: "Segmented Control", slug: "segmented-control", isNew: true },

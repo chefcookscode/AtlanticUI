@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { TagInputDemo } from "@/components/demos/tag-input-demo";
 import { BentoGridDemo } from "@/components/demos/bento-grid-demo";
 import { CodeTabsDemo } from "@/components/demos/code-tabs-demo";
+import { ProgressRingDemo } from "@/components/demos/progress-ring-demo";
 import { ComparisonSliderDemo } from "@/components/demos/comparison-slider-demo";
 import { ExpandableNavbarDemo } from "@/components/demos/expandable-navbar-demo";
 import { MorphingDropdownDemo } from "@/components/demos/morphing-dropdown-demo";
@@ -36,6 +37,7 @@ const previews = [
   { title: "File Tree", slug: "file-tree", demo: <FileTreeDemo /> },
   { title: "FAQ Accordion", slug: "faq-accordion", demo: <FaqAccordionDemo /> },
   { title: "Tag Input", slug: "tag-input", demo: <TagInputDemo /> },
+  { title: "Progress Ring", slug: "progress-ring", demo: <ProgressRingDemo /> },
   { title: "Bento Grid", slug: "bento-grid", demo: <BentoGridDemo /> },
   { title: "Star Rating", slug: "star-rating", demo: <StarRatingDemo /> },
   { title: "Segmented Control", slug: "segmented-control", demo: <SegmentedControlDemo /> },

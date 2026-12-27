@@ -17,6 +17,7 @@ export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
   const filename = `${pathname.split("/").filter(Boolean).pop() || "component"}.tsx`;
   const [activeTab, setActiveTab] = useState<"preview" | "code">("preview");
   const [wrapLines, setWrapLines] = useState(false);
+  const [plain, setPlain] = useState(false);
   const [lineNumbers, setLineNumbers] = useState(false);
   const [copyState, setCopyState] = useState<"idle" | "copying" | "copied" | "failed">("idle");
   const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -113,6 +114,15 @@ export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
               </button>
               <button
                 type="button"
+                aria-pressed={plain}
+                onClick={() => setPlain(!plain)}
+                className="rounded-md border border-neutral-700 px-3 py-1.5 text-xs aria-pressed:bg-neutral-800"
+              >
+                Plain text {plain ? "· On" : "· Off"}
+              </button>
+              <button
+                type="button"
+                hidden={plain}
                 aria-pressed={lineNumbers}
                 onClick={() => setLineNumbers((shown) => !shown)}
                 className="rounded-md border border-neutral-700 px-3 py-1.5 text-xs text-neutral-300 hover:bg-neutral-900 aria-pressed:bg-neutral-800 aria-pressed:text-white focus-visible:outline-2 focus-visible:outline-orange-400"
@@ -129,6 +139,12 @@ export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
                 Download .tsx
               </a>
             </div>
+            {plain ? (
+              <textarea readOnly aria-label="Plain component source" spellCheck={false}
+                value={code} wrap={wrapLines ? "soft" : "off"} rows={18}
+                onFocus={event => event.currentTarget.select()}
+                className="block w-full rounded-lg border border-neutral-700 bg-neutral-950 p-4 font-mono text-sm focus-visible:outline-orange-400" />
+            ) : (
             <SyntaxHighlighter
               language="typescript"
               showLineNumbers={lineNumbers}
@@ -152,6 +168,7 @@ export const ComponentPreview = ({ children, code }: ComponentPreviewProps) => {
             >
               {code}
             </SyntaxHighlighter>
+            )}
           </div>
         )}
       </div>

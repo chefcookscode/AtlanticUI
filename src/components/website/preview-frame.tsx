@@ -37,7 +37,7 @@ export function PreviewFrame({ children }: { children: ReactNode }) {
               aria-label="Preview width"
               aria-valuetext={width + " pixels"}
               min={Math.min(160, available, width)}
-              max={Math.max(768, available)}
+              max={Math.max(1440, available)}
               value={width}
               onChange={(event) => setCustom(event.currentTarget.valueAsNumber)}
               className="h-8 w-0 min-w-0 flex-1 cursor-ew-resize accent-orange-400 focus-visible:outline-2 focus-visible:outline-orange-400"
@@ -46,6 +46,15 @@ export function PreviewFrame({ children }: { children: ReactNode }) {
               {width} px
             </span>
           </label>
+          <form className="flex items-center gap-2 text-xs" onSubmit={event => {
+            event.preventDefault();
+            setCustom(Number(new FormData(event.currentTarget).get("width")));
+          }}>
+            <input key={width} type="number" name="width" required aria-label="Exact preview width in pixels"
+              min={Math.min(160, available)} max={Math.max(1440, available)} defaultValue={width}
+              className="w-20 rounded-md border border-neutral-700 bg-neutral-950 p-2 tabular-nums" />
+            <button type="submit" className={sizeButton}>Apply px</button>
+          </form>
           <div role="group" aria-label="Preview controls" className="flex flex-wrap gap-1.5">
             {[320, 480].map((size) => (
               <button

@@ -649,6 +649,8 @@ export function SegmentedControl<T extends string>({
   );
 }`;
 
+export const ratingBreakdownCode = "\"use client\";\n\nexport function RatingBreakdown({ counts }: { counts: readonly [number, number, number, number, number] }) {\n  const total = counts.reduce((sum, count) => sum + count, 0);\n  return (\n    <figure className=\"mx-auto max-w-sm space-y-3\">\n      <figcaption className=\"font-semibold\">{total.toLocaleString(\"en-US\")} reviews</figcaption>\n      {[5, 4, 3, 2, 1].map(stars => {\n        const count = counts[stars - 1];\n        const percent = total ? Math.round(count / total * 100) : 0;\n        return (\n          <div key={stars} className=\"flex items-center gap-3 text-sm tabular-nums\">\n            <span className=\"w-14\">{stars} {stars === 1 ? \"star\" : \"stars\"}</span>\n            <div className=\"h-2 flex-1 overflow-hidden rounded-full bg-neutral-800\">\n              <div className=\"h-full rounded-full bg-orange-300\" style={{ width: percent + \"%\" }} />\n            </div>\n            <span className=\"text-neutral-300\">{count} ({percent}%)</span>\n          </div>\n        );\n      })}\n    </figure>\n  );\n}\n";
+
 export const progressStepperCode = `"use client";
 
 interface ProgressStepperProps {

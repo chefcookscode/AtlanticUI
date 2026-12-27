@@ -9,9 +9,12 @@ export function TagInputDemo() {
   const [tags, setTags] = useState(["React", "Design"]);
   const suggestions = topics.filter((topic) => !tags.some((tag) => tag.toLowerCase() === topic.toLowerCase()));
 
+  const params = new URLSearchParams();
+  tags.forEach(tag => params.append("topic", tag));
+
   return (
     <div className="mx-auto w-full min-w-0 max-w-md">
-      <TagInput label="Project topics" value={tags} onChange={setTags} maxTags={5} />
+      <TagInput name="topic" label="Project topics" value={tags} onChange={setTags} maxTags={5} />
       <div className="mt-3 flex flex-wrap gap-2">
         {suggestions.map((topic) => (
           <button
@@ -25,6 +28,12 @@ export function TagInputDemo() {
           </button>
         ))}
       </div>
+      <details className="mt-4 rounded-xl border border-neutral-700 p-3 text-sm">
+        <summary className="cursor-pointer">Preview URL parameters</summary>
+        <code className="mt-2 block wrap-anywhere text-neutral-300">
+          {tags.length ? "?" + params.toString() : "No parameters"}
+        </code>
+      </details>
     </div>
   );
 }

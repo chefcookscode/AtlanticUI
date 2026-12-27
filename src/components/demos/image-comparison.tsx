@@ -16,7 +16,7 @@ function release(slot: { active: string; pending: string }) {
 }
 
 function useImageSlot() {
-  const [photo, setPhoto] = useState<{ src: string; name: string } | null>(null);
+  const [photo, setPhoto] = useState<{ src: string; name: string; width: number; height: number } | null>(null);
   const [message, setMessage] = useState("");
   const urls = useRef({ active: "", pending: "" });
 
@@ -54,7 +54,7 @@ function useImageSlot() {
     if (slot.active) URL.revokeObjectURL(slot.active);
     slot.active = src;
     slot.pending = "";
-    setPhoto({ src, name: file.name });
+    setPhoto({ src, name: file.name, width: probe.naturalWidth, height: probe.naturalHeight });
     setMessage("");
   }
 
@@ -135,6 +135,7 @@ export function ImageComparison({ sunrise, midnight }: Samples) {
                     Choose image {id}
                     <span aria-live="polite" className="block truncate text-xs font-normal text-neutral-400" title={photo?.name}>
                       {photo?.name ?? label}
+                      {photo && <span className="block tabular-nums">{photo.width} × {photo.height} px</span>}
                     </span>
                   </span>
                 </label>
@@ -143,6 +144,11 @@ export function ImageComparison({ sunrise, midnight }: Samples) {
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            {a.photo && b.photo && a.photo.width * b.photo.height !== b.photo.width * a.photo.height && (
+              <p role="status" className="w-full text-sm text-orange-300">
+                Different aspect ratios. {fill ? "Fill crops the edges." : "Fit preserves each image with empty space around it."}
+              </p>
+            )}
             {(a.photo || b.photo) && (
               <div role="group" aria-label="Image sizing" className="flex gap-1">
                 <button type="button" className={button} aria-pressed={!fill} onClick={() => setFill(false)}>Fit image</button>

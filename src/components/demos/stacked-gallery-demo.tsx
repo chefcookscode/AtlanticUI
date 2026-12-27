@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { StackedCardGallery } from "@/components/ui/stacked-card-gallery";
 
@@ -25,13 +27,31 @@ const mediaItems = [
 ];
 
 export function StackedGalleryDemo() {
+  const dialog = React.useRef<HTMLDialogElement>(null);
+  const title = React.useId();
   return (
+    <>
     <StackedCardGallery
       items={mediaItems}
       title="In the Spotlight"
       subtitle="MEDIA"
       description="Glimpses from our events, workshops, mentorship sessions, and startup milestones. Hover over to know more."
-      buttonText="GET IN TOUCH"
+      buttonText="VIEW ALL PHOTOS"
+      onButtonClick={() => dialog.current?.showModal()}
     />
+    <dialog ref={dialog} aria-labelledby={title} className="m-auto max-w-full rounded-2xl border border-neutral-700 bg-neutral-950 p-5 text-white backdrop:bg-black/60">
+      <h2 id={title} className="text-xl font-semibold">Event photos</h2>
+      <ul className="my-4 space-y-3">
+        {mediaItems.map(item => (
+          <li key={item.id}>
+            <a className="underline underline-offset-4" href={item.image} target="_blank" rel="noreferrer">
+              {item.title} ↗
+            </a>
+          </li>
+        ))}
+      </ul>
+      <form method="dialog"><button className="rounded-lg border border-neutral-700 px-4 py-2">Close</button></form>
+    </dialog>
+    </>
   );
 }

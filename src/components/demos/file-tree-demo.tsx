@@ -33,6 +33,10 @@ export function FileTreeDemo() {
         <FileTree label="Project files" nodes={project} selectedId={path} onSelect={setPath} />
         <div className="min-w-0 overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900">
           <p role="status" className="border-b border-neutral-800 px-3 py-2 font-mono text-xs text-orange-300 [overflow-wrap:anywhere]">{path}</p>
+          <a className="inline-block rounded-md px-3 py-2 text-xs underline underline-offset-4"
+            download={path.split("/").pop()} href={"data:text/plain;charset=utf-8," + encodeURIComponent(contents[path])}>
+            Download {path.split("/").pop()}
+          </a>
           <pre className="p-3 text-xs leading-6 whitespace-pre-wrap text-neutral-200 [overflow-wrap:anywhere]"><code>{contents[path]}</code></pre>
         </div>
       </div>

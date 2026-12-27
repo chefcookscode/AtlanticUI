@@ -1,3 +1,5 @@
+import { ValidatedSteps } from "@/components/demos/validated-steps";
+import { CodeTabs } from "@/components/ui/code-tabs";
 import { ProgressStepperDemo } from "@/components/demos/progress-stepper-demo";
 import { ComponentPreview } from "@/components/website/component-preview";
 import { progressStepperCode } from "@/lib/code-snippets";
@@ -45,6 +47,20 @@ export default function ProgressStepperPage() {
       <p className="mt-4 text-neutral-300">
         The active item uses aria-current. Completed items become buttons when you supply onRevisit. Omit it for a read-only indicator. The parent owns the content, validation and forward navigation.
       </p>
+      <section className="mt-10 min-w-0 space-y-4 border-t border-neutral-800 pt-6">
+        <h2 className="text-xl font-semibold">A validated project wizard</h2>
+        <p className="text-sm leading-relaxed text-neutral-300">Require a nonblank project name before review. Revisit the first step to edit the name, then confirm locally.</p>
+        <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-4">
+          <ValidatedSteps />
+        </div>
+        <details>
+          <summary className="mb-3 cursor-pointer text-sm font-medium">View and copy this example</summary>
+          <CodeTabs label="A validated project wizard source" tabs={[{
+            label: "validated-steps.tsx",
+            code: "\"use client\";\n\nimport { useState } from \"react\";\nimport { ProgressStepper } from \"./progress-stepper\";\n\nexport function ValidatedSteps() {\n  const [name, setName] = useState(\"\");\n  const [step, setStep] = useState(0);\n  return (\n    <form className=\"space-y-4\" onSubmit={event => {\n      event.preventDefault();\n      if (step === 2) {\n        setName(\"\");\n        setStep(0);\n      } else if (name.trim()) {\n        setStep(step + 1);\n      }\n    }}>\n      <ProgressStepper label=\"New project\" steps={[\"Name\", \"Review\"]} current={step} onRevisit={setStep} />\n      {step === 0 ? (\n        <label className=\"block text-sm\">Project name\n          <input required value={name} onChange={e => setName(e.target.value)}\n            className=\"mt-2 block w-full rounded-lg border border-neutral-700 bg-neutral-900 p-3\" />\n        </label>\n      ) : (\n        <p role=\"status\" className=\"wrap-anywhere\">{step === 1 ? \"Review \" : \"Confirmed \"}{name.trim()}</p>\n      )}\n      <button disabled={!name.trim()} className=\"rounded-lg bg-white px-4 py-2 text-black disabled:opacity-40\">\n        {[\"Review\", \"Confirm\", \"Start again\"][step]}\n      </button>\n    </form>\n  );\n}\n",
+          }]} />
+        </details>
+      </section>
     </article>
   );
 }

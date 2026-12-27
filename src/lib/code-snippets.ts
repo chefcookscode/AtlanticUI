@@ -181,6 +181,8 @@ export function ComparisonSlider({
   );
 }`;
 
+export const searchFieldCode = "\"use client\";\n\nimport { useRef } from \"react\";\n\nexport function SearchField({ label, value, onChange }: {\n  label: string; value: string; onChange: (query: string) => void;\n}) {\n  const input = useRef<HTMLInputElement>(null);\n  return (\n    <div className=\"flex items-center rounded-xl border border-neutral-700 bg-neutral-900 px-3 focus-within:ring-2 focus-within:ring-orange-400\">\n      <input ref={input} aria-label={label} placeholder={label} value={value}\n        onChange={e => onChange(e.target.value)}\n        onKeyDown={e => {\n          if (e.key === \"Escape\" && value && !e.nativeEvent.isComposing) {\n            e.stopPropagation();\n            onChange(\"\");\n          }\n        }} className=\"min-w-0 flex-1 py-3 outline-none\" />\n      {value && <button type=\"button\" aria-label=\"Clear search\" className=\"p-2 text-sm\"\n        onClick={() => { onChange(\"\"); input.current?.focus(); }}>Clear</button>}\n    </div>\n  );\n}\n";
+
 export const commandPaletteCode = `"use client";
 
 import { useId, useRef, useState } from "react";

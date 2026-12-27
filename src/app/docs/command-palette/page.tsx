@@ -1,3 +1,5 @@
+import { TextCommands } from "@/components/demos/text-commands";
+import { CodeTabs } from "@/components/ui/code-tabs";
 import { CommandPaletteDemo } from "@/components/demos/command-palette-demo";
 import { ComponentPreview } from "@/components/website/component-preview";
 import { commandPaletteCode } from "@/lib/code-snippets";
@@ -43,6 +45,20 @@ export default function CommandPalettePage() {
       <p className="mt-4 text-neutral-300">
         The native dialog keeps keyboard focus inside the palette and returns it to the trigger on close. Use Up and Down to move, Enter to run an action or Escape to cancel.
       </p>
+      <section className="mt-10 min-w-0 space-y-4 border-t border-neutral-800 pt-6">
+        <h2 className="text-xl font-semibold">An editor command palette</h2>
+        <p className="text-sm leading-relaxed text-neutral-300">Apply a command to the text below. Search by an alias such as caps or spaces. All edits stay in memory.</p>
+        <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-4">
+          <TextCommands />
+        </div>
+        <details>
+          <summary className="mb-3 cursor-pointer text-sm font-medium">View and copy this example</summary>
+          <CodeTabs label="An editor command palette source" tabs={[{
+            label: "text-commands.tsx",
+            code: "\"use client\";\n\nimport { useState } from \"react\";\nimport { CommandPalette } from \"./command-palette\";\n\nexport function TextCommands() {\n  const [text, setText] = useState(\"An example    heading\");\n  return (\n    <div className=\"space-y-3\">\n      <label className=\"block text-sm\">Heading\n        <input className=\"mt-2 block w-full rounded-lg border border-neutral-700 bg-neutral-900 p-3\"\n          value={text} onChange={event => setText(event.target.value)} />\n      </label>\n      <CommandPalette label=\"Format heading\" actions={[\n        { id: \"upper\", label: \"Uppercase\", keywords: [\"caps\"], onSelect: () => setText(text.toUpperCase()) },\n        { id: \"lower\", label: \"Lowercase\", onSelect: () => setText(text.toLowerCase()) },\n        { id: \"trim\", label: \"Normalize whitespace\", keywords: [\"spaces\"],\n          onSelect: () => setText(text.trim().replace(/\\s+/g, \" \")) },\n      ]} />\n      <p role=\"status\" className=\"whitespace-pre-wrap wrap-anywhere text-lg font-medium\">{text}</p>\n    </div>\n  );\n}\n",
+          }]} />
+        </details>
+      </section>
     </article>
   );
 }

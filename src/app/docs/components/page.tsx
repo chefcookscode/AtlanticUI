@@ -2,6 +2,7 @@ import { FileTreeDemo } from "@/components/demos/file-tree-demo";
 import { FaqAccordionDemo } from "@/components/demos/faq-accordion-demo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { BreadcrumbsDemo } from "@/components/demos/breadcrumbs-demo";
 import { TagInputDemo } from "@/components/demos/tag-input-demo";
 import { BentoGridDemo } from "@/components/demos/bento-grid-demo";
 import { CodeTabsDemo } from "@/components/demos/code-tabs-demo";
@@ -33,6 +34,7 @@ const previews = [
       </Spotlight>
     ),
   },
+  { title: "Breadcrumbs", slug: "breadcrumbs", demo: <BreadcrumbsDemo /> },
   { title: "File Tree", slug: "file-tree", demo: <FileTreeDemo /> },
   { title: "FAQ Accordion", slug: "faq-accordion", demo: <FaqAccordionDemo /> },
   { title: "Tag Input", slug: "tag-input", demo: <TagInputDemo /> },

@@ -1056,6 +1056,8 @@ export const ExpandableNavbar = ({
 };`;
 
 
+export const avatarStackCode = "\"use client\";\n\nimport { useState } from \"react\";\n\nexport function AvatarStack({ members, limit = 3 }: {\n  members: readonly { id: string; name: string }[]; limit?: number;\n}) {\n  const [expanded, setExpanded] = useState(false);\n  const cap = Math.max(1, Math.floor(limit));\n  const visible = expanded ? members : members.slice(0, cap);\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3\">\n      <ul aria-label=\"Members\" className=\"flex flex-wrap -space-x-2\">\n        {visible.map(member => (\n          <li key={member.id} title={member.name} className=\"grid size-12 place-items-center rounded-full border-2 border-neutral-950 bg-neutral-800 text-sm font-semibold even:bg-neutral-700\">\n            <span className=\"sr-only\">{member.name}</span>\n            <span aria-hidden=\"true\">{member.name.trim().split(/\\s+/).slice(0, 2).map(part => Array.from(part)[0]).join(\"\").toUpperCase()}</span>\n          </li>\n        ))}\n      </ul>\n      {members.length > cap && <button type=\"button\" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}\n        className=\"rounded-full border border-neutral-700 px-3 py-2 text-sm\">\n        {expanded ? \"Show fewer\" : \"+\" + (members.length - cap) + \" more\"}\n      </button>}\n    </div>\n  );\n}\n";
+
 export const morphingDropdownCode = `"use client";
 
 import React, { useState, useRef, useEffect } from "react";

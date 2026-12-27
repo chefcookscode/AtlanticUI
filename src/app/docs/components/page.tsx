@@ -8,6 +8,7 @@ import { CodeTabsDemo } from "@/components/demos/code-tabs-demo";
 import { ComparisonSliderDemo } from "@/components/demos/comparison-slider-demo";
 import { ExpandableNavbarDemo } from "@/components/demos/expandable-navbar-demo";
 import { MorphingDropdownDemo } from "@/components/demos/morphing-dropdown-demo";
+import { PaginationDemo } from "@/components/demos/pagination-demo";
 import { ProgressStepperDemo } from "@/components/demos/progress-stepper-demo";
 import { StackedGalleryDemo } from "@/components/demos/stacked-gallery-demo";
 import { CommandPaletteDemo } from "@/components/demos/command-palette-demo";
@@ -39,6 +40,7 @@ const previews = [
   { title: "Bento Grid", slug: "bento-grid", demo: <BentoGridDemo /> },
   { title: "Star Rating", slug: "star-rating", demo: <StarRatingDemo /> },
   { title: "Segmented Control", slug: "segmented-control", demo: <SegmentedControlDemo /> },
+  { title: "Pagination", slug: "pagination", demo: <PaginationDemo /> },
   { title: "Progress Stepper", slug: "progress-stepper", demo: <ProgressStepperDemo /> },
   { title: "Stacked Card Gallery", slug: "stacked-gallery", demo: <StackedGalleryDemo /> },
   { title: "Expandable Navbar", slug: "expandable-navbar", demo: <ExpandableNavbarDemo /> },
